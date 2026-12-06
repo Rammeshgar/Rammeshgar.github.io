@@ -41,7 +41,7 @@
       "isPartOf": {
         "@id": "https://rammeshgar.github.io/#website"
       },
-      "dateModified": "2026-11-22T00:05:01+01:00",
+      "dateModified": "2026-12-06T06:30:00+01:00",
       "mainEntity": {
         "@id": "https://rammeshgar.github.io/exchange-universe/#case-study"
       }
@@ -55,7 +55,7 @@
       "image": [
         "https://rammeshgar.github.io/assets/social/exchange-universe-20261122.png"
       ],
-      "dateModified": "2026-11-22T00:05:01+01:00",
+      "dateModified": "2026-12-06T06:30:00+01:00",
       "mainEntityOfPage": {
         "@id": "https://rammeshgar.github.io/exchange-universe/#webpage"
       },
@@ -414,6 +414,7 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
     @media print{.private-bar,.nav,.header-tools,.actions,.scenario-controls,.contact-strip,.math-link{display:none}.shell{width:100%}body{background:white;color:#222}.section,.bench{break-inside:avoid;padding:24px 0}}
   </style>
+  <link rel="stylesheet" href="/studio-professional.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to the case study</a>
@@ -434,6 +435,13 @@
           <div class="actions"><a class="button" href="#inside">Inspect the system <span aria-hidden="true" class="arrow">↓</span></a><a class="button secondary" href="/exchange-universe-monitor-case/">Monitor case study <span aria-hidden="true" class="arrow">↗</span></a></div>
         </div>
       </div>
+
+      <dl class="case-summary" aria-label="Project at a glance">
+        <div><dt>My role</dt><dd>Application design, integration and verification</dd></div>
+        <div><dt>Stack</dt><dd>R · Shiny · Leaflet · API</dd></div>
+        <div><dt>Problem</dt><dd>Comparing rates across currencies and geography required too many disconnected views.</dd></div>
+        <div><dt>Outcome</dt><dd>A linked atlas, history chart, converter and export, with a separate browser monitor.</dd></div>
+      </dl>
       <figure class="plate">
         <div class="plate-inner">
           <div class="plate-top mono"><strong>Plate 01 / Build and verify</strong><span class="dots">Project captures · Recorded views</span></div>
@@ -451,7 +459,7 @@
               <a class="plate-image" href="https://rammeshgar.github.io/exchange-universe-monitor/" aria-label="Open the public Exchange Universe Monitor dashboard"><img src="/assets/exchange-monitor-dashboard.webp" alt="The real Exchange Universe Monitor dashboard showing recorded Smoke, Regression and Currency Conversion timelines" width="1600" height="900"></a>
             </div>
           </div>
-          <figcaption class="plate-caption"><span>01.A · Currency atlas, October 2026 capture &nbsp; / &nbsp; 01.B · Monitor dashboard, recorded run history</span><a href="#monitor">See the run evidence ↓</a></figcaption>
+          <figcaption class="plate-caption"><span>01.A · Currency atlas, October 2026 capture &nbsp; / &nbsp; 01.B · Monitor dashboard, 6 December 2026 capture</span><a href="#monitor">See the run evidence ↓</a></figcaption>
         </div>
       </figure>
       <div class="under-plate"><span>The screenshots show earlier published views. They do not show the current rate or service status.</span><span>Source-grounded · No live data in preview</span></div>
@@ -525,7 +533,7 @@
         <div class="section-top"><div><p class="label mono">04 / Run evidence</p><h2 id="evidence-title">Keep what the browser saw.</h2></div><p>Smoke checks run on a 15-minute schedule, Regression hourly. The monitor records check outcomes, timing and available screenshots. GitHub Actions schedules can start late.</p></div>
         <div class="evidence-grid">
           <div>
-            <figure class="image-card"><img src="/assets/exchange-monitor-dashboard.webp" alt="Actual Exchange Universe Monitor dashboard with three recorded status timelines" width="1600" height="900" loading="lazy"><figcaption><span>Monitor dashboard capture / recorded history</span><a href="https://rammeshgar.github.io/exchange-universe-monitor/">Open public dashboard ↗</a></figcaption></figure>
+            <figure class="image-card"><img src="/assets/exchange-monitor-dashboard.webp" alt="Actual Exchange Universe Monitor dashboard with three recorded status timelines" width="1600" height="900" loading="lazy"><figcaption><span>Monitor dashboard capture / 6 December 2026</span><a href="https://rammeshgar.github.io/exchange-universe-monitor/">Open public dashboard ↗</a></figcaption></figure>
             <div class="annotation-links"><a class="text-link" href="https://github.com/Rammeshgar/exchange-universe-monitor/actions">GitHub Actions ↗</a><a class="text-link" href="https://github.com/Rammeshgar/exchange-universe-monitor">Monitor source ↗</a><a class="text-link" href="https://github.com/Rammeshgar/exchange-universe-monitor/releases/latest">Windows package ↗</a></div>
           </div>
           <article class="snapshot" aria-labelledby="snapshot-title">
@@ -563,7 +571,7 @@
 
     <section class="section" id="notes" aria-labelledby="notes-title">
       <div class="shell">
-        <div class="section-top"><div><p class="label mono">05 / Decisions &amp; limits</p><h2 id="notes-title">The part I am responsible for.</h2></div><p>I built both projects with AI-assisted development, then reviewed the integration, user journeys and the evidence produced by the checks.</p></div>
+        <div class="section-top"><div><p class="label mono">05 / Decisions &amp; limits</p><h2 id="notes-title">The part I am responsible for.</h2></div><p>I designed the app around the currency comparison workflow and reviewed the integration, user journeys and browser-check evidence.</p></div>
         <div class="detail-plate">
           <figure class="image-card"><img src="/assets/exchange-convert-202610.webp" alt="Actual amount converter showing exchange direction, amount, timestamp and quote values in the light theme" width="1556" height="812" loading="lazy"><figcaption><span>Convert view / October 2026 local review</span><a href="https://sadeq.shinyapps.io/exchange_universe/">Live converter ↗</a></figcaption></figure>
           <div>
@@ -574,7 +582,7 @@
             <div class="resource-links"><a class="text-link" href="https://github.com/Rammeshgar/Exchange_Universe_shiny">Atlas repository ↗</a><a class="text-link" href="https://github.com/Rammeshgar/exchange-universe-monitor">Monitor repository ↗</a><a class="text-link" href="/exchange-universe-monitor-case/">Monitoring case ↗</a></div>
           </div>
         </div>
-        <aside class="boundary-note" aria-label="Data and test limits"><p class="mono">What these results do not establish</p><p>Quotes are indicative, historical observations are daily, and availability depends on the API plan. The recorded monitor checks selected public user paths; they do not establish independent rate accuracy, service uptime or complete system coverage. The preview does not run the app or monitor.</p></aside>
+        <aside class="boundary-note" aria-label="Data and test limits"><p class="mono">Limits</p><p>Quotes are indicative, historical observations are daily, and availability depends on the API plan. The recorded monitor checks selected public user paths; they do not establish independent rate accuracy, service uptime or complete system coverage. The preview does not run the app or monitor.</p></aside>
       </div>
     </section>
   </main>

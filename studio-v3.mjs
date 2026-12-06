@@ -251,7 +251,11 @@ function showPreview(link,forceGuide=false){
   if('ResizeObserver'in window){record.sizeObserver=new ResizeObserver(()=>fitPreview(record));record.sizeObserver.observe(link);record.sizeObserver.observe(host);}
   if(canVideo){
     const fallback=()=>{if(previewActive===record&&previewCandidate()===link){hidePreview(true);showPreview(link,true);}};
-    const ready=()=>{if(previewActive!==record||previewCandidate()!==link)return;record.ready=true;clearTimeout(record.readyTimer);link.dataset.previewReady='true';frame.classList.add('preview-visible');frame.play().catch(fallback);};
+    let starting=false;
+    // A decoded frame is not proof of playback. Keep the still until the
+    // muted play promise succeeds, so a failed start cannot briefly claim
+    // readiness and immediately replace itself with the guide fallback.
+    const ready=async()=>{if(starting||previewActive!==record||previewCandidate()!==link)return;starting=true;try{await frame.play();}catch{fallback();return;}if(previewActive!==record||previewCandidate()!==link)return;record.ready=true;clearTimeout(record.readyTimer);link.dataset.previewReady='true';frame.classList.add('preview-visible');};
     frame.addEventListener('loadeddata',ready,{once:true});frame.addEventListener('error',fallback,{once:true});
     record.readyTimer=setTimeout(fallback,3500);if(frame.readyState>=2)ready();return;
   }

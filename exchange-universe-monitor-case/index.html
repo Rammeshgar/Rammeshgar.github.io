@@ -15,8 +15,8 @@
 <meta property="og:title" content="Exchange Universe Monitor | Browser QA | Sadeq Rezai">
 <meta property="og:description" content="A personal monitor that runs scheduled Playwright browser checks on Exchange Universe, records results and screenshots, and supports incident email.">
 <meta property="og:url" content="https://rammeshgar.github.io/exchange-universe-monitor-case/">
-<meta property="og:image" content="https://rammeshgar.github.io/assets/social/exchange-monitor-20261122.png">
-<meta property="og:image:secure_url" content="https://rammeshgar.github.io/assets/social/exchange-monitor-20261122.png">
+<meta property="og:image" content="https://rammeshgar.github.io/assets/social/exchange-monitor-20261206.png">
+<meta property="og:image:secure_url" content="https://rammeshgar.github.io/assets/social/exchange-monitor-20261206.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Exchange Universe Monitor | Browser QA | Sadeq Rezai">
 <meta name="twitter:description" content="A personal monitor that runs scheduled Playwright browser checks on Exchange Universe, records results and screenshots, and supports incident email.">
-<meta name="twitter:image" content="https://rammeshgar.github.io/assets/social/exchange-monitor-20261122.png">
+<meta name="twitter:image" content="https://rammeshgar.github.io/assets/social/exchange-monitor-20261206.png">
 <meta name="twitter:image:alt" content="Exchange Universe Monitor screenshot showing Smoke, Regression and Conversion lanes and the recorded stability timeline.">
 <script type="application/ld+json">
 {
@@ -37,11 +37,11 @@
       "name": "Exchange Universe Monitor | Browser QA | Sadeq Rezai",
       "description": "A personal monitor that runs scheduled Playwright browser checks on Exchange Universe, records results and screenshots, and supports incident email.",
       "inLanguage": "en",
-      "image": "https://rammeshgar.github.io/assets/social/exchange-monitor-20261122.png",
+      "image": "https://rammeshgar.github.io/assets/social/exchange-monitor-20261206.png",
       "isPartOf": {
         "@id": "https://rammeshgar.github.io/#website"
       },
-      "dateModified": "2026-11-22T00:05:01+01:00",
+      "dateModified": "2026-12-06T06:30:00+01:00",
       "mainEntity": {
         "@id": "https://rammeshgar.github.io/exchange-universe-monitor-case/#case-study"
       }
@@ -53,9 +53,9 @@
       "description": "A personal monitor that runs scheduled Playwright browser checks on Exchange Universe, records results and screenshots, and supports incident email.",
       "inLanguage": "en",
       "image": [
-        "https://rammeshgar.github.io/assets/social/exchange-monitor-20261122.png"
+        "https://rammeshgar.github.io/assets/social/exchange-monitor-20261206.png"
       ],
-      "dateModified": "2026-11-22T00:05:01+01:00",
+      "dateModified": "2026-12-06T06:30:00+01:00",
       "mainEntityOfPage": {
         "@id": "https://rammeshgar.github.io/exchange-universe-monitor-case/#webpage"
       },
@@ -98,6 +98,7 @@
   <script type="module" src="/studio-v3-monitor.mjs"></script>
   <link rel="stylesheet" href="/studio-assistant.css">
   <script type="module" src="/studio-assistant.mjs"></script>
+  <link rel="stylesheet" href="/studio-professional.css">
 </head>
 <body class="case-studio">
   <a class="skip" href="#main">Skip to case study</a>
@@ -114,7 +115,14 @@
         <p class="case-lead">I built a separate monitor for the currency atlas. It exercises the public app, records what the browser saw and keeps failed runs available for investigation.</p>
         <div class="case-actions"><a class="case-button primary" href="https://rammeshgar.github.io/exchange-universe-monitor/" target="_blank" rel="noopener noreferrer">Open live dashboard</a><a class="case-link" href="#workflow">Follow a check</a><a class="case-link" href="https://github.com/Rammeshgar/exchange-universe-monitor" target="_blank" rel="noopener noreferrer">Source code</a></div>
       </div><aside class="case-note monitor-aside"><p class="case-kicker">The problem</p><p>A homepage can load while its conversion or export fails.</p><p class="monitor-small">The runner follows the same controls a visitor uses.</p></aside></div>
-      <figure class="case-plate monitor-hero-plate"><div class="plate-meta"><span>PRODUCTION MONITOR / RECORDED RUNS</span><span>Timeline · run details · evidence</span></div><img class="case-media" src="/assets/exchange-monitor-dashboard.webp" alt="Exchange Universe Monitor with smoke, regression and conversion status beside the pass/fail timeline" width="1600" height="900" fetchpriority="high" decoding="async"><figcaption>Actual dashboard screenshot from recorded runs. Open the live dashboard for current results.</figcaption></figure>
+
+      <dl class="case-summary" aria-label="Project at a glance">
+        <div><dt>My role</dt><dd>Test design, scheduling and evidence dashboard</dd></div>
+        <div><dt>Stack</dt><dd>Playwright · Node.js · GitHub Actions</dd></div>
+        <div><dt>Problem</dt><dd>A successful page load did not prove conversion, chart or export behaviour.</dd></div>
+        <div><dt>Outcome</dt><dd>Two scheduled suites publish three visible lanes, with retained results and screenshots.</dd></div>
+      </dl>
+      <figure class="case-plate monitor-hero-plate"><div class="plate-meta"><span>PRODUCTION MONITOR / RECORDED RUNS</span><span>Timeline · run details · evidence</span></div><img class="case-media" src="/assets/exchange-monitor-dashboard.webp" alt="Exchange Universe Monitor with smoke, regression and conversion status beside the pass/fail timeline" width="1600" height="900" fetchpriority="high" decoding="async"><figcaption>Public dashboard captured 6 December 2026. Last recorded runs passed, but the dashboard reports delayed checks; open the live page for current results.</figcaption></figure>
     </section>
 
     <section class="case-shell case-chapter" id="coverage" aria-labelledby="coverage-title">
@@ -124,7 +132,6 @@
         <article class="case-card"><span class="monitor-lane lane-regression">02 / Regression</span><h3>Hourly</h3><p>Smoke checks plus the currency atlas, fullscreen control, comparison table and a real CSV export.</p></article>
         <article class="case-card"><span class="monitor-lane lane-conversion">03 / Conversion</span><h3>From both suites</h3><p>The displayed outcome tracks the converter assertion, rather than a third independent schedule.</p></article>
       </div>
-      <p class="case-note">Hosted schedules may start late. The monitor checks observable browser behaviour; it does not independently certify the exchange rate from its provider.</p>
     </section>
 
     <section class="case-shell case-chapter" id="workflow" aria-labelledby="workflow-title">
@@ -166,6 +173,7 @@
       <div class="case-actions"><a class="case-button" href="https://github.com/Rammeshgar/exchange-universe-monitor/releases/latest" target="_blank" rel="noopener noreferrer">Windows package</a><a class="case-link" href="https://github.com/Rammeshgar/exchange-universe-monitor#run-evidence" target="_blank" rel="noopener noreferrer">Run evidence documentation</a></div>
     </section>
     <section class="case-shell case-chapter" aria-labelledby="history-title"><header class="case-section-head"><div><p class="case-kicker">05 / Project history</p><h2 id="history-title">A personal monitor, <em>built on earlier QA work.</em></h2></div><p>I adapted the dashboard pattern from my previous clinic QA project for my own currency application, with new tests and the currency-specific coverage above.</p></header><div class="case-actions"><a class="case-link" href="/qa-suite/">Earlier QA work (archive)</a><a class="case-link" href="/exchange-universe/">See the currency atlas case</a></div></section>
+    <section class="case-shell case-chapter case-limits" aria-labelledby="monitor-limits"><h2 id="monitor-limits">Limits</h2><ul><li>Hosted schedules can start late. A passing browser check is not independent certification of exchange rates or availability.</li><li>Alerts depend on configured delivery; the public dashboard retains recorded results independently of email.</li></ul></section>
   </main>
   <footer class="case-footer"><div class="case-shell"><a class="case-link" href="/#work">Back to selected work</a><span>Sadeq Rezai · Budapest</span><a class="case-link" href="/digital-twin/">Next: Digital Twin</a></div></footer>
 </body>
