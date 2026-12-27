@@ -12,7 +12,7 @@ export function atmosphere(s,chapter){
  const deck=x=>578-x*.055;
  const towers=[[944,.64],[1450,1]];
  const bridge=chapter===7,history=chapter===6;
- const stars=Array.from({length:bridge?260:430},(_,i)=>[rand(i),rand(900+i),rand(2000+i),rand(i+511),rand(i+633)]);
+ const stars=Array.from({length:bridge?260:matchMedia("(max-width:720px)").matches?190:430},(_,i)=>[rand(i),rand(900+i),rand(2000+i),rand(i+511),rand(i+633)]);
  function drawBridge(day){
   const tile=document.createElement('canvas');
   tile.width=1800;tile.height=720;
@@ -98,7 +98,7 @@ export function atmosphere(s,chapter){
    c.beginPath();c.arc(px,py,.32+1.24*z**4+near*.65,0,tau);c.fill();
    if(z>.976){c.fillRect(px-3.5,py-.32,7,.64);c.fillRect(px-.32,py-3.5,.64,7)}
   }
-  const lines=history?34:22;
+  const lines=history?34:22,steps=mobile?52:96;
   const flow=(u,k)=>{
    const f=k/lines,spread=history?.29:.11;
    return (history?.51:bridge?.8:mobile?.52:.79)
@@ -109,8 +109,8 @@ export function atmosphere(s,chapter){
    for(let k=0;k<lines;k++){
     c.strokeStyle='rgba('+(k%5?ink:flame)+','+(k%5?history?.064:.098:.28)+')';
     c.lineWidth=k%5?.7:1;c.beginPath();
-    for(let j=0;j<=126;j++){
-     const u=j/126;c.lineTo(w*u,h*flow(u,k))
+    for(let j=0;j<=steps;j++){
+     const u=j/steps;c.lineTo(w*u,h*flow(u,k))
     }
     c.stroke();
     if(k%3===0){

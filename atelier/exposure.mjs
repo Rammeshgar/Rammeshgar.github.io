@@ -1,4 +1,4 @@
-import {atmosphere} from './danube.mjs';
+import {atmosphere} from './danube.mjs?v=tilt1';
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],html=document.documentElement;
 const sections=all('main section'),reduce=matchMedia('(prefers-reduced-motion:reduce)'),phone=matchMedia('(max-aspect-ratio:1/1),(max-width:720px)'),short=matchMedia('(min-aspect-ratio:1/1) and (max-height:590px)');
 const contents=$('#contents'),capture=$('#capture');
@@ -161,9 +161,9 @@ function paint(now){
  const filmPlaying=live.has(5)&&sceneReady&&(!paused||filmTime<playUntil);
  if(filmPlaying)filmTime+=elapsed;
  let running=false;
- if(now-previousPaint>=33||paused){
+ if(now-previousPaint>=(phone.matches?49:33)||paused){
   previousPaint=now;
-  for(const [i,draw] of air)if(live.has(i))draw(time,active?mx/innerWidth:.63,active?my/innerHeight:.58,html.dataset.theme==='light');
+  for(const [i,draw] of air)if(live.has(i))draw(time,tiltOn ? .5+tiltX*.4 : active?mx/innerWidth:.63,tiltOn ? .5+tiltY*.4 : active?my/innerHeight:.58,html.dataset.theme==='light');
   if(live.has(5)&&sceneReady)engine.draw(ctx,filmTime,settings,{level:0},{x:0,y:0})
  }
  if(live.has(5)){
@@ -172,8 +172,11 @@ function paint(now){
  for(const i of sets){
   if(!live.has(i))continue;
   const name=select(i),rec=assets.get(name);
-  if(!rec&&!paused){prepare(i);continue}
+  if(!rec&&!paused&&(name==='planet'||portraitRequested||i===4)){prepare(i);continue}
   if(!rec?.draw||rec.lost)continue;
+  if(!paused&&now-rec.lastFrame<(phone.matches?30:15)){running=true;continue}
+  const step=rec.lastFrame ? Math.min(.075,(now-rec.lastFrame)/1000) : dt;
+  rec.lastFrame=now;
   const host=sections[i].querySelector('.visual');
   if(rec.canvas.parentElement!==host){
    rec.canvas.parentElement?.classList.remove('painted');host.append(rec.canvas);
@@ -185,9 +188,9 @@ function paint(now){
    rec.r.setPixelRatio(dpr);rec.r.setSize(w,h,false);Object.assign(rec,{w,h,dpr})
   }
   const narrow=phone.matches&&!short.matches;
-  const x=Math.min(1,Math.max(-1,(mx/innerWidth-(narrow?.5:.73))*(narrow?2:1.75)));
-  const y=Math.min(1,Math.max(-1,(my/h-.45)*2));
-  rec.draw(rec.r,{w,h,dt,time,currency,active:active&&!paused,day:html.dataset.theme==='light',x,y,twin:i===4,phone:narrow,short:short.matches});
+  const x=tiltOn?tiltX:Math.min(1,Math.max(-1,(mx/innerWidth-(narrow?.5:.73))*(narrow?2:1.75)));
+  const y=tiltOn?tiltY:Math.min(1,Math.max(-1,(my/h-.45)*2));
+  rec.draw(rec.r,{w,h,dt:paused?0:step,time,currency,active:(active||tiltOn)&&!paused,day:html.dataset.theme==='light',x,y,twin:i===4,phone:narrow,short:short.matches});
   if(!host.classList.contains('painted'))host.classList.add('painted');
   running=true
  }
@@ -196,43 +199,140 @@ function paint(now){
 const io=new IntersectionObserver(entries=>{
  for(const e of entries){
   const i=sections.indexOf(e.target);
+  if(i===5&&e.isIntersecting)picture.parentElement.classList.add('near');
   if(i===2||i===3)screens[i-2].classList.toggle('seen',e.isIntersecting);
-  if(e.isIntersecting)live.add(i);else live.delete(i);
+  // Avoid waking WebGL when only the boundary intersects the viewport.
+  const visible=e.isIntersecting && e.intersectionRatio >= (i===1 ? .16 : .005);
+  if(visible)live.add(i);else live.delete(i);
   if(i===0)bar.classList.toggle('scrolled',e.intersectionRatio<.87);
   if(e.intersectionRatio>.49)links.forEach((a,j)=>{if(j===i)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})
  }wake()
-},{threshold:[0,.49,.87]});
+},{threshold:[0,.005,.16,.49,.87]});
 sections.forEach(s=>io.observe(s));
+const nearby=new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){
+  const img=e.target;img.src=img.dataset.src;nearby.unobserve(img);
+ }
+},{rootMargin:'45% 0px'});
+all('.screen img[data-src]').forEach(img=>nearby.observe(img));
+// A tap on a portrait, pointer movement, or a tilt enables 3D. Scrolling
+// past the portrait on a phone shouldn't start the model download.
+let portraitRequested=false;
+function requestPortrait(){
+ if(paused||busy()||portraitRequested)return;
+ portraitRequested=true;
+ wake();
+}
 function point(e){
- if(paused||busy())return;
+ if(paused||busy()||e.pointerType==='touch'&&tiltOn)return;
+ if(e.type==='pointermove'&&e.pointerType==='touch')return;
+ if((live.has(0)||live.has(4))&&!e.target.closest('button,a,dialog,header'))requestPortrait();
  mx=e.clientX;my=e.clientY;active=true;
- const x=mx/innerWidth-.5,y=my/innerHeight-.5;
- for(const [j,el] of screens.entries())if(live.has(j+2))el.style.transform='rotateY('+x*9+'deg) rotateX('+(-y*7)+'deg)';
- if(live.has(5))light.style.transform='translate('+x*87+'%,34%)';
+ moveLayers(mx/innerWidth-.5,my/innerHeight-.5);
  wake()
 }
-addEventListener('pointermove',point,{passive:true});addEventListener('pointerdown',point,{passive:true});
-html.addEventListener('pointerleave',()=>{active=false;wake()});addEventListener('pointerup',e=>{if(e.pointerType==='touch')active=false});
+function moveLayers(x,y){
+ for(const [j,el] of screens.entries())if(live.has(j+2))el.style.transform='rotateY('+x*9+'deg) rotateX('+(-y*7)+'deg)';
+ if(live.has(5))light.style.transform='translate('+x*87+'%,34%)';
+}
+function neutral(){
+ active=false;
+ for(const el of screens)el.style.transform='';
+ light.style.transform='';
+}
+addEventListener('pointermove',point,{passive:true});
+addEventListener('pointerdown',point,{passive:true});
+html.addEventListener('pointerleave',()=>{active=false;wake()});
+for(const event of ['pointerup','pointercancel'])addEventListener(event,e=>{if(e.pointerType==='touch')active=false});
+
+// A short scroll only softens the jacket when a second chapter enters.
+function edge(){
+ const fraction=Math.min(1,Math.max(0,scrollY/(innerHeight*.14)));
+ sections[0].style.setProperty('--departure',fraction);
+}
+addEventListener('scroll',edge,{passive:true});
+addEventListener('resize',edge);edge();
+
+const tilt=$('#tilt'),tiltStatus=$('#tilt-status'),sensor=window.DeviceOrientationEvent;
+tilt.hidden=!(window.isSecureContext && sensor && (navigator.maxTouchPoints||matchMedia('(pointer:coarse)').matches));
+let tiltOn=false,reference=null,tiltX=0,tiltY=0,noReading,subscribed=false;
+const clamp=v=>Math.max(-1,Math.min(1,v));
+function orient(e){
+ if(!tiltOn||busy()||paused||!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return;
+ const angle=(screen.orientation?.angle??window.orientation??0)*Math.PI/180;
+ const beta=e.beta*Math.PI/180,gamma=e.gamma*Math.PI/180;
+ // Project gravity onto the screen axes. This avoids wraparound at +/-180.
+ const side=Math.sin(gamma)*Math.cos(beta),up=Math.sin(beta);
+ const x=side*Math.cos(angle)+up*Math.sin(angle),y=up*Math.cos(angle)-side*Math.sin(angle);
+ if(!reference){reference={x,y};clearTimeout(noReading);requestPortrait()}
+ const filter=d=>Math.sign(d)*Math.max(0,Math.abs(d)-.013);
+ tiltX+=.19*(clamp(filter(x-reference.x)*3.2)-tiltX);
+ tiltY+=.19*(clamp(filter(y-reference.y)*3.6)-tiltY);
+ moveLayers(tiltX*.6,tiltY*.6);wake();
+}
+function syncSensor(){
+ const wanted=tiltOn&&!busy()&&!paused;
+ if(wanted===subscribed)return;
+ subscribed=wanted;reference=null;tiltX=tiltY=0;clearTimeout(noReading);
+ if(wanted){
+  addEventListener('deviceorientation',orient,{passive:true});
+  noReading=setTimeout(()=>{if(!reference)setTilt(false,'No tilt signal. Check motion access in your browser settings.')},5000);
+ }else{
+  removeEventListener('deviceorientation',orient);neutral();
+ }
+}
+function setTilt(on,message=''){
+ tiltOn=on;tilt.setAttribute('aria-pressed',String(on));
+ tiltStatus.textContent=message;
+ syncSensor();wake();
+}
+tilt.onclick=async()=>{
+ if(tiltOn){setTilt(false);return}
+ tilt.disabled=true;
+ try{
+  if(typeof sensor.requestPermission==='function'&&await sensor.requestPermission()!=='granted'){
+   setTilt(false,'Motion access was declined. Touch controls still work.');return;
+  }
+  if(paused)return;
+  setTilt(true);contents.close();
+ }catch{setTilt(false,'Tilt is unavailable in this browser. Touch controls still work.')}
+ finally{tilt.disabled=paused}
+};
+screen.orientation?.addEventListener?.('change',()=>{reference=null;tiltX=tiltY=0});
 function motion(value){
  paused=value;html.classList.toggle('paused',paused);
  control('#motion',paused?'Play motion':'Pause motion',paused?'<path d="M7 4L20 12 7 20Z"/>':'<path d="M8 5v14m8-14v14"/>');
- if(paused){playUntil=0;for(const item of screens)item.style.transform='';light.style.transform=''}
- wake()
+ if(paused){playUntil=0;neutral();setTilt(false,tilt.hidden?'':'Resume motion to use phone tilt.')}
+ else if(!tiltOn)tiltStatus.textContent='';
+ tilt.disabled=paused;
+ hintState();wake();
 }
-$('#motion').onclick=()=>motion(!paused);reduce.onchange=()=>motion(reduce.matches);
+$('#motion').onclick=()=>{motion(!paused);if(!paused)requestPortrait()};
+reduce.onchange=()=>motion(reduce.matches);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!busy())motion(true)});
-new MutationObserver(wake).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
-document.addEventListener('visibilitychange',wake);addEventListener('resize',wake);
-theme();motion(paused);calculate();
+function visibility(){
+ syncSensor();hintState();wake();
+}
+new MutationObserver(visibility).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
+document.addEventListener('visibilitychange',visibility);addEventListener('resize',wake);
+
 const assistant=$('.bar .ask');
-let noticed=false;
-for(const name of ['pointerenter','focus','click'])assistant.addEventListener(name,()=>{
- noticed=true;assistant.classList.remove('hint')
+let noticed=false,hintTimer,hintCount=0;
+function hintState(){
+ clearTimeout(hintTimer);
+ assistant.classList.remove('hint');
+ if(noticed||paused||busy()||reduce.matches||hintCount>=3)return;
+ hintTimer=setTimeout(()=>{
+  if(noticed||paused||busy()||reduce.matches)return;
+  hintCount++;assistant.classList.add('hint');
+  hintTimer=setTimeout(hintState,1750);
+ },hintCount?14000:4200);
+}
+for(const launcher of all('[data-studio-assistant]'))launcher.addEventListener('click',()=>{
+ noticed=true;hintState()
 },{once:true});
-setTimeout(()=>{
- if(!noticed&&!paused&&!busy()&&!reduce.matches)assistant.classList.add('hint')
-},5400);
-assistant.addEventListener('animationend',()=>assistant.classList.remove('hint'),{once:true});
+theme();motion(paused);calculate();
+
 
 const panels=all('.folio-panel');
 function openPanel(){

@@ -127,11 +127,11 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="preload" href="/atelier/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/studio-assistant.css">
-<link rel="stylesheet" href="/atelier/exposure.css">
+<link rel="stylesheet" href="/atelier/exposure.css?v=tilt1">
 <script src="/assets/portfolio-theme.js" data-page-theme></script>
 <script type="importmap">{"imports":{"three":"/digital-twin-demo/vendor/three/build/three.module.min.js","three/addons/":"/digital-twin-demo/vendor/three/examples/jsm/"}}</script>
 <script type="module" src="/studio-assistant.mjs"></script>
-<script type="module" src="/atelier/exposure.mjs"></script>
+<script type="module" src="/atelier/exposure.mjs?v=tilt1"></script>
 <script type="module" src="/atelier/guide.mjs"></script>
 </head>
 <body>
@@ -145,7 +145,7 @@
 </div></header>
 <main id="main">
 <section id="hello">
- <div class="sky"></div><div class="portrait visual"></div>
+ <div class="sky"></div><div class="portrait visual"><picture><source media="(max-aspect-ratio:1/1), (max-width:720px), (max-height:590px)" srcset="/atelier/hello-tall.webp"><img width="1440" height="900" alt="" fetchpriority="high" src="/atelier/hello-wide.webp"></picture></div>
  <div class="copy">
  <h1>Sadeq<br>Rezai</h1>
  <p class="role">Implementation &amp; QA automation</p>
@@ -165,8 +165,8 @@
 </section>
 <section id="monitor">
  <div class="visual instrument">
-  <button class="screen" data-image="/assets/exchange-monitor-dashboard.webp" aria-label="Enlarge Exchange Monitor dashboard">
-   <img loading="lazy" src="/assets/exchange-monitor-dashboard.webp" alt="Exchange Monitor showing the smoke, regression and currency conversion timelines">
+  <button class="screen" data-image="/assets/exchange-monitor-dashboard.webp" aria-describedby="test"><span class="sr-only">Enlarge </span>
+   <img width="1600" height="900" decoding="async" data-src="/assets/exchange-monitor-dashboard.webp" alt="Exchange Monitor showing the smoke, regression and currency conversion timelines">
    <span class="probe"><span class="signal" aria-hidden="true"></span><span class="reading">✓ &nbsp; Conversion passed</span></span>
   </button>
  </div>
@@ -178,9 +178,9 @@
 </section>
 <section id="seneschal">
  <div class="visual instrument">
- <button class="screen" data-image="/assets/active-seneschal.png" aria-label="Enlarge Seneschal agent board">
- <img loading="lazy" src="/assets/active-seneschal.png" alt="Seneschal agent board with planned, active and completed tasks">
- <span class="flow" aria-hidden="true"><span>01 &nbsp; Build</span><span>02 &nbsp; Machine</span><span>03 &nbsp; Test</span></span>
+ <button class="screen" data-image="/assets/active-seneschal.png"><span class="sr-only">Enlarge </span>
+ <img width="1860" height="1232" decoding="async" data-src="/assets/active-seneschal.png" alt="Seneschal agent board with planned, active and completed tasks">
+ <span class="flow"><span>01 &nbsp; Build</span><span>02 &nbsp; Machine</span><span>03 &nbsp; Test</span></span>
  </button></div>
  <div class="copy"><small>03 &nbsp; / &nbsp; AI agent workflows</small><h2>Seneschal</h2>
  <p>Give the testing agent a build and a machine. It waits until both are ready.</p>
@@ -215,7 +215,7 @@
  <div class="caption"><a href="#work">All projects ↗</a><a href="#hello">Back to top ↑</a></div>
 </section>
 </main>
-<dialog id="contents" aria-label="Chapter index"><button class="close" aria-label="Close index">×</button><nav></nav></dialog>
+<dialog id="contents" aria-label="Chapter index"><button class="close" aria-label="Close index">×</button><nav></nav><button hidden id="tilt" type="button" aria-pressed="false" aria-describedby="tilt-status">Phone tilt</button><div id="tilt-status" role="status"></div></dialog>
 <dialog id="capture" aria-label="Project screenshot"><button class="close" aria-label="Close screenshot">×</button><img alt=""></dialog>
 <dialog class="folio-panel" id="work" aria-labelledby="gallery-title"><div><button class="close" aria-label="Close projects">×</button><h2 id="gallery-title">All projects</h2><div class="folio-grid"><a href="/exchange-universe/"><img width="1200" height="630" loading="lazy" src="/assets/social/exchange-universe-atelier.png" alt="Exchange Universe case study"></a>
 <a href="/exchange-universe-monitor-case/"><img width="1200" height="630" loading="lazy" src="/assets/social/exchange-universe-monitor-case-atelier.png" alt="Exchange Monitor case study"></a>

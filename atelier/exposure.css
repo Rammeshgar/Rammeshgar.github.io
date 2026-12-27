@@ -41,14 +41,14 @@ p,output{margin:0;font:490 clamp(16px,1.35vw,23px)/1.46 Space,Arial,sans-serif;l
 .caption,small,.history time{font:500 clamp(11px,.84vw,15px) Mono;text-transform:uppercase;letter-spacing:.1em}
 .caption time{margin-left:9px}
 small,.history time{color:var(--accent)}
-/* The jacket meets the edge of the frame at full opacity. */
+/* Keep the initial portrait sharp until the first scroll. */
 #hello .portrait,#twin .portrait{mask-image:none}
 #hello .caption{right:auto;gap:2.6vw}
 #hello .caption a{display:flex;gap:2.6vw;align-items:center}
 #hello .caption a:before{content:'';height:1px;width:4.2vw;background:currentColor;opacity:.46}
 .visual canvas[hidden]{display:none}
-.portrait:not(.painted),.planet:not(.painted){background:var(--poster) 73% center/cover no-repeat}
-#hello{--poster:url(hello-wide.webp)}
+#twin .portrait:not(.painted),.planet:not(.painted){background:var(--poster) 73% center/cover no-repeat}
+
 #twin{--poster:url(twin-wide.webp)}
 #exchange{--poster:url(exchange-wide.webp)}
 .instrument{transition:transform .65s cubic-bezier(.15,.64,.34,1)}
@@ -70,7 +70,7 @@ output{display:block;color:#9be7db;font-size:clamp(14px,1.16vw,20px);margin-top:
 .instrument{left:46%;width:54%;perspective:1350px;display:grid;align-items:center;justify-items:center}
 .instrument:before{content:'';inset:0;position:absolute;opacity:.25;background:linear-gradient(90deg,#8fb2ed5c 1px,transparent 1px),linear-gradient(#8fb2ed47 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse,black,transparent 69%);transform:rotateX(58deg) rotateZ(-19deg)}
 .screen{pointer-events:auto;position:relative;width:min(87%,83svh);transform-style:preserve-3d;transform:rotateX(6deg) rotateY(-17deg) rotateZ(2deg);border-radius:16px;border:1px solid #8e9fbb80;padding:7px;background:linear-gradient(145deg,#647186,#1c2432 10%,#080c14 80%);box-shadow:0 5px #090e19,0 30px 65px #0206138f;cursor:zoom-in}
-.screen img{display:block;width:100%;border-radius:10px}
+.screen img{display:block;width:100%;height:auto;border-radius:10px}
 #seneschal .screen{transform:rotateX(8deg) rotateY(-13deg) rotateZ(-3deg)}
 .probe,.flow{position:absolute;transform:translateZ(56px);font:500 clamp(12px,1.02vw,20px) Mono;letter-spacing:-.035em;color:#9ae9dd}
 .probe,.flow span{border:1px solid #a6c5e95e;background:linear-gradient(145deg,#19273c,#0d1421);box-shadow:0 10px 34px #060813aa;border-radius:10px}
@@ -88,7 +88,8 @@ output{display:block;color:#9be7db;font-size:clamp(14px,1.16vw,20px);margin-top:
 .locks [aria-pressed=true]:before{content:'✓ '}
 .locks [aria-pressed=true]{background:#164843}
 #twin{background:radial-gradient(ellipse at 78% 50%,#6b607c,#31374c 35%,transparent 71%)}
-.canal{background:url(/assets/afterlight-canal.webp) 70% center/cover;mask-image:linear-gradient(90deg,transparent 13%,black 73%);mask-composite:intersect}
+.canal{background:var(--canal-art,none) 70% center/cover;mask-image:linear-gradient(90deg,transparent 13%,black 73%);mask-composite:intersect}
+.canal.near{--canal-art:url(/assets/afterlight-canal.webp)}
 .canal:after{content:'';position:absolute;inset:0;background:linear-gradient(var(--base),transparent 18%,transparent 75%,var(--base))}
 .canal>div{position:absolute;inset:0;background:radial-gradient(ellipse 20% 11% at 50% 50%,#ffbd6880,transparent);mix-blend-mode:screen}
 #experience{justify-content:space-between;background:radial-gradient(ellipse at 90% 50%,#222c41,transparent 70%)}
@@ -117,11 +118,11 @@ html:has(dialog[open]){overflow:hidden}
  .ask{font-size:13px;margin:0 6px;padding:0 12px;gap:7px;height:38px}
  section{align-items:flex-end;min-height:100svh;padding-top:51svh;padding-bottom:8svh}
  .portrait,.planet,.instrument{height:58svh}
- #hello{--poster:url(hello-tall.webp)}
+
  #exchange{--poster:url(exchange-tall.webp)}
  #twin{--poster:url(twin-tall.webp)}
  #hello .caption a{display:none}
- .portrait:not(.painted),.planet:not(.painted){background-position:center 45%}
+ #twin .portrait:not(.painted),.planet:not(.painted){background-position:center 45%}
  .instrument svg{width:120%}
  .copy{max-width:100%;width:100%}
  h1{font-size:min(16.2vw,9.9svh);line-height:.91}
@@ -160,7 +161,7 @@ html:has(dialog[open]){overflow:hidden}
  .numbers{margin:4px 0;font-size:16px}
  .locks{margin-top:3px;gap:3px}.locks button{padding:6px}
  .instrument,.planet,.portrait,#hello .portrait{height:100%;left:46%;width:54%;mask-image:none}
- #hello{--poster:url(hello-tall.webp)}
+
  #exchange{--poster:url(exchange-tall.webp)}
  #twin{--poster:url(twin-tall.webp)}
  .screen{width:86%}.flow,.probe{font-size:9px}
@@ -260,7 +261,7 @@ html:has(dialog[open]){overflow:hidden}
  html:not(.paused) #hello .portrait canvas{animation:depart linear both;animation-timeline:--chapter;animation-range:exit 0% exit 100%}
  }
 }
-@keyframes arrival{from{opacity:.5;translate:0 36px}to{opacity:1;translate:0 0}}
+@keyframes arrival{from{translate:0 32px}to{translate:0 0}}
 @keyframes floatIn{0%{translate:0 6svh;scale:.87;rotate:-4deg}48%,55%{translate:0;scale:1;rotate:0deg}100%{translate:0 -4svh;scale:.93;rotate:4deg}}
 @keyframes passage{from{translate:0 5%;scale:.93}50%{translate:0;scale:1}to{translate:0 -4%;scale:1.04}}
 @keyframes depart{to{translate:0 10%;scale:1.06}}
@@ -360,7 +361,7 @@ html.error[data-theme=light] :is(#test,#result){color:#88240f}
 [data-theme=light] #contents :is([aria-current],a:hover){color:#264a74}
 html[data-theme=light] #contact .sky:before{background:linear-gradient(var(--base),transparent 25%,transparent 78%,var(--base))}
 html[data-theme=light] #contact .sky{background:linear-gradient(163deg,#9fb9c9,#eee9df 56%,#dbbfae 79%,#a6b9c9)}
-[data-theme=light] .canal:not(:has(canvas[style])){background-image:url(/assets/cinema/city.webp);background-size:max(100%,177.78svh) auto;background-position:70% bottom}
+[data-theme=light] .canal.near:not(:has(canvas[style])){background-image:url(/assets/cinema/city.webp);background-size:max(100%,177.78svh) auto;background-position:70% bottom}
 @media(orientation:landscape){
  [data-theme=light] .canal{mask-image:linear-gradient(90deg,transparent 12%,#0001 34%,black 73%)}
 }
@@ -371,14 +372,6 @@ html[data-theme=light] #contact .sky{background:linear-gradient(163deg,#9fb9c9,#
  html[data-theme=light] #hello .sky:before{background:linear-gradient(transparent 40%,var(--base) 76%)}
  html[data-theme=light] #contact .sky{background:linear-gradient(#b8d2dc,#f4ecdf 34%,#dbc1b0 44%,var(--base) 66%)}
  [data-theme=light] .canal{mask-image:linear-gradient(black 32%,transparent 63%)}
-}
-@media(prefers-reduced-motion:no-preference){
- .ask.hint{animation:invite 1.65s ease-in-out 1}
- html.paused .ask.hint,html:has(dialog[open]) .ask.hint{animation-duration:1ms}
- @keyframes invite{
-  0%,100%{box-shadow:0 0 0 0 rgba(var(--echo),0)}
-  42%{box-shadow:0 0 0 4px rgba(var(--echo),.13),0 0 22px rgba(var(--echo),.26);border-color:rgb(var(--echo));background-color:rgba(var(--echo),.18)}
- }
 }
 @keyframes closeup{0%,100%{scale:1.04}50%{scale:1}}
 /* Give the portrait the actual room above the typeset caption, even at
@@ -391,7 +384,7 @@ html[data-theme=light] #contact .sky{background:linear-gradient(163deg,#9fb9c9,#
  :is(#hello,#twin) .portrait,#hello .sky{
   grid-area:1 / 1 / 2 / 2;height:auto;overflow:clip
  }
- #hello .portrait,#twin .portrait{height:auto;border-bottom:1px solid color-mix(in srgb,var(--text) 26%,transparent)}
+ #hello .portrait,#twin .portrait{height:auto;border-bottom:none}
  :is(#hello,#twin) .copy{grid-row:2;padding:4.5svh var(--pad) 0}
  html[data-theme] #hello .sky:before{background:none}
  #hello .air{mask-image:none}
@@ -413,3 +406,49 @@ html[data-theme=light] #contact .sky{background:linear-gradient(163deg,#9fb9c9,#
 #about p{margin:0 0 1em;font-size:clamp(16px,1.3vw,19px);line-height:1.55}
 #about a{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:670px){.folio-grid{grid-template-columns:1fr}}
+
+/* Paint the seams above the 3D canvases and paper grain but below the copy.
+   The very first frame still has a solid jacket down to the viewport edge. */
+main section::before {
+ content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+ --wash:color-mix(in srgb,var(--base) 57%,transparent);
+ background:linear-gradient(to bottom,var(--base) 0.4%,var(--wash) 6%,transparent 16%,transparent 84%,var(--wash) 94%,var(--base) 99.6%);
+}
+main section .copy,main section .caption,main section .history{z-index:2}
+#contact::before{background:linear-gradient(var(--base) .4%,var(--wash) 7%,transparent 23%)}
+#hello::before{background:linear-gradient(transparent 75%,var(--wash) 91%,var(--base) 99.6%);opacity:var(--departure,0)}
+#twin::before{background:linear-gradient(var(--base) .4%,var(--wash) 9%,transparent 23%,transparent 72%,var(--wash) 90%,var(--base) 99.6%)}
+#afterlight::before{background:linear-gradient(var(--base) .4%,var(--wash) 8%,transparent 25%,transparent 78%,var(--wash) 92%,var(--base) 99.6%)}
+@media(orientation:portrait){
+ #hello .portrait,#hello .sky,#twin .portrait{
+  border:none;mask-image:linear-gradient(black 84%,#000c 89%,#0005 96%,transparent 100%);
+ }
+ #hello::before{display:none}
+ #twin::before{background:linear-gradient(var(--base),transparent 13%,transparent 88%,var(--base))}
+ #contact::before{background:linear-gradient(var(--base),transparent 12%)}
+}
+#contents{max-height:88dvh;overscroll-behavior:contain}
+#tilt:not([hidden]){display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;color:inherit;font-weight:600;gap:12px}
+#tilt::after{content:"Off";padding:2px 12px;border:1px solid currentColor;border-radius:20px;font-size:14px}
+#tilt[aria-pressed=true]::after{content:"On";background:var(--text);color:var(--base)}
+#tilt:disabled{opacity:.72}
+#tilt-status:not(:empty){font-size:14px;margin:6px 0 12px;line-height:1.45}
+.ask{position:relative;isolation:isolate}
+@media(prefers-reduced-motion:no-preference){
+ .ask.hint::before,.ask.hint::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:0}
+ .ask.hint::before{border:2px solid rgb(var(--echo));animation:invite-ring 1.65s ease-out}
+ .ask.hint::after{z-index:-1;background:rgb(var(--echo));animation:invite-light 1.65s ease-in-out}
+ .ask.hint svg{animation:invite-wave 1.65s ease-in-out}
+}
+@keyframes invite-ring{0%,55%{opacity:0;transform:scale(1)}9%,64%{opacity:.8}49%,100%{opacity:0;transform:scale(1.13,1.42)}}
+@keyframes invite-light{0%,50%,100%{opacity:0}20%,70%{opacity:.24}}
+@keyframes invite-wave{0%,50%,100%{transform:scaleY(1)}21%,72%{transform:scaleY(1.38);color:rgb(var(--echo))}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#hello picture,#hello picture img{display:block;width:100%;height:100%;object-fit:cover;object-position:73% center}
+#hello picture{position:absolute;inset:0}
+#hello .painted picture{display:none}
+.screen img:not([src]){visibility:hidden}
+@media (max-aspect-ratio:1/1),(max-width:720px){#hello picture img{object-position:center 45%}}
+@media (orientation:portrait){#seneschal .screen{width:min(82vw,50svh)} #seneschal .instrument{padding-top:max(6svh,var(--bar))}}
+@media (orientation:portrait) and (max-height:700px){#seneschal .screen{width:min(78vw,40svh)}}
