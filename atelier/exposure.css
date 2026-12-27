@@ -452,3 +452,15 @@ main section .copy,main section .caption,main section .history{z-index:2}
 @media (max-aspect-ratio:1/1),(max-width:720px){#hello picture img{object-position:center 45%}}
 @media (orientation:portrait){#seneschal .screen{width:min(82vw,50svh)} #seneschal .instrument{padding-top:max(6svh,var(--bar))}}
 @media (orientation:portrait) and (max-height:700px){#seneschal .screen{width:min(78vw,40svh)}}
+
+@media(max-width:360px) {
+ .bar{padding-inline:3.75vw}
+ .ask{margin-inline:3px;padding-inline:9px;white-space:nowrap;gap:5px}
+ .brand svg{width:32px}
+}
+@media(max-height:730px) {
+ #contents{padding:18px 24px;max-height:96dvh}
+ #contents nav{margin-top:22px}
+ #contents a{font-size:16px;padding:7px 0}
+ #tilt:not([hidden]){min-height:42px}
+}

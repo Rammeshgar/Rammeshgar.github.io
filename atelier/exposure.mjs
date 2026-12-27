@@ -209,12 +209,13 @@ const io=new IntersectionObserver(entries=>{
  }wake()
 },{threshold:[0,.005,.16,.49,.87]});
 sections.forEach(s=>io.observe(s));
+// Preload both adjacent dashboard captures as the visitor enters the work.
 const nearby=new IntersectionObserver(entries=>{
- for(const e of entries)if(e.isIntersecting){
-  const img=e.target;img.src=img.dataset.src;nearby.unobserve(img);
- }
-},{rootMargin:'45% 0px'});
-all('.screen img[data-src]').forEach(img=>nearby.observe(img));
+ if(!entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.08))return;
+ for(const img of all('.screen img[data-src]'))img.src=img.dataset.src;
+ nearby.disconnect();
+},{threshold:.08});
+for(const i of [1,2,3,4])nearby.observe(sections[i]);
 // A tap on a portrait, pointer movement, or a tilt enables 3D. Scrolling
 // past the portrait on a phone shouldn't start the model download.
 let portraitRequested=false;
