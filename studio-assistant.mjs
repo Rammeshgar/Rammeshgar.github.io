@@ -8,14 +8,17 @@ const supportsDialog = typeof HTMLDialogElement === 'function' &&
   typeof HTMLDialogElement.prototype.showModal === 'function';
 const launchIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" width="21" height="21"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5Z" fill="currentColor"/></svg>';
 
-if (parent === window) {
-  const floating = document.createElement('a');
-  floating.className = 'studio-assistant-launcher';
-  floating.href = standalone;
-  floating.dataset.studioAssistant = '';
-  floating.innerHTML = '<span class="studio-assistant-symbol">'+launchIcon+'</span><span>Ask Sadeq’s AI</span>';
-  document.body.append(floating);
-  root.classList.add('studio-assistant-enabled');
+const host = document.querySelector('.header-row nav, .case-header, .site-header .header-tools');
+if (parent === window && host) {
+  const launcher = document.createElement('a');
+  launcher.className = 'studio-assistant-launcher';
+  launcher.href = standalone;
+  launcher.dataset.studioAssistant = '';
+  launcher.innerHTML = '<span class="studio-assistant-symbol">'+launchIcon+'</span><span>Ask my AI</span>';
+  launcher.setAttribute('aria-label', 'Ask Sadeq’s AI in the Budapest studio');
+  if (host.matches('.case-header')) host.insertBefore(launcher, host.querySelector('[data-case-theme]'));
+  else if (host.matches('.header-tools')) host.prepend(launcher);
+  else host.append(launcher);
 }
 
 if (supportsDialog && parent === window) {
@@ -131,6 +134,11 @@ if (supportsDialog && parent === window) {
   window.addEventListener('message',event=>{
     if(event.origin!==location.origin || !frame || event.source!==frame.contentWindow || !event.data || typeof event.data!=='object')return;
     const type=event.data.type;
+    if(type==='twin-toggle-theme' && dialog.open && !closing) {
+      if(window.PortfolioTheme) window.PortfolioTheme.toggle();
+      else document.querySelector('[data-case-theme], [data-theme-toggle], #theme')?.click();
+      return;
+    }
     if(type==='twin-ready') {
       if(closing){tell('twin-dispose');return;}
       clearTimeout(readyTimer);

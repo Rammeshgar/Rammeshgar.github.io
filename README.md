@@ -1,10 +1,10 @@
-# Sadeq Rezai | The Working Studio
+# Sadeq Rezai | The Atelier
 
 [Visit the portfolio](https://rammeshgar.github.io/) · [GitHub profile](https://github.com/Rammeshgar) · [LinkedIn](https://www.linkedin.com/in/sadeqrezai/)
 
 I work on implementation and QA automation: software configuration, browser and API validation, and internal data tools. This portfolio documents selected professional and independent work, including my previous configuration and validation work at FRAIA (Apr 2025–Sep 2026) and data analysis at Peroptyx (Jul 2024–Jul 2025).
 
-![The Working Studio: the illustrated Define, Connect and Verify instrument](assets/social/working-studio-20261206.png)
+![Sadeq Rezai and his digital twin](assets/social/working-studio-atelier.png)
 
 ## Selected projects
 
@@ -19,12 +19,10 @@ I work on implementation and QA automation: software configuration, browser and 
 
 ## What is interactive
 
-- The homepage's Three.js instrument illustrates three stages of a workflow: **Define, Connect and Verify**. Each can be selected with a visible control or by clicking the live model on supported devices.
-- Project previews, source-linked system maps and animated guides explain selected implementation decisions. The illustrations are demonstrations, not live product activity or telemetry.
-- Preview cards play compact, silent WebM recordings of the original illustrations on hover, keyboard focus or an explicit touch-device play button. They use the current theme and load no video until requested. Motion stops off-screen, on Escape or when reduced motion is enabled; the static screenshot and original guide remain available.
-- Optional desktop wheel smoothing uses a locally bundled Lenis 1.3.27 (MIT). The engine wakes only on scroll input and is destroyed while the page is hidden or a modal is open. Touch, reduced motion, data-saving, hash navigation, and nested scrolling retain native behavior.
-- Day and night themes follow the visitor's local clock (day 07:00–19:00) across the portfolio and assistant. A manual switch lasts until the next local day/night boundary. Reduced-motion support and pause controls are available. On narrow screens the opening illustration stays lightweight until 3D is requested or scrolled into view.
-- The original film, background music and Digital Twin are optional. The assistant opens directly within the portfolio or its current case studies when requested. Its separately maintained app is also available standalone; neither the character nor an AI request starts on initial page load.
+- The homepage opens with a portrait rendered from the original character. It uses a still for reduced motion. The conversation and microphone start only on request.
+- Change a currency, introduce a rounding error or release a task dependency. The demonstrations use sample data. Open All projects for all six case studies, including the archived QA work.
+- The Atelier assistant shares day and night settings with the portfolio. Text remains available without the 3D scene. A delayed or failed request can show a labelled saved project note.
+- Homepage files live under atelier/. The avatar and voice interface are served by the separate digital-twin-demo repository.
 
 ## Keeping release references current
 
@@ -44,8 +42,8 @@ Open `http://localhost:8080/`. To exercise the embedded assistant locally, serve
 
 | Files | Responsibility |
 | --- | --- |
-| `index.html`, `studio-v3.css`, `studio-v3.mjs` | Homepage layout, theme, interactions and preview lifecycle. |
-| `studio-v3-scene.mjs`, `studio-v3-field.mjs`, `assets/three.module.js` | Workflow instrument and animated contour fields. |
+| index.html, atelier/exposure.css, atelier/exposure.mjs | Homepage, gallery, theme and interactions. |
+| atelier/bust.mjs, atelier/orbit.mjs, atelier/danube.mjs | Portrait, globe and animated scenery. |
 | `studio-case.css`, `studio-case.mjs`, `studio-v3-studies.css` | Shared case-study layout and interactions. |
 | Individual case-study directories | Project content, guides and system maps. |
 | `studio-extras.css`, `studio-extras.mjs` | Optional background music and original film. |
