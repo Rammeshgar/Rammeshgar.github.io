@@ -1,5 +1,4 @@
-// The studio owns its prompts, network and voice. This preview can show
-// a related case note while it waits. Keep that note outside the AI reply.
+// Only offer relevant, clearly attributed project notes after a failed reply.
 const topics=[
  [/windows|installation|startup|clean machine/i,'Seneschal ran on Sadeq’s own machine, but its engine failed to start on a fresh Windows 11 installation. He reproduced the problem there and used that same virtual machine to verify the fix.','/seneschal/','Windows test record'],
  [/seneschal|agents?|dependenc/i,'Seneschal coordinates AI agents. On its board, a task can wait for its prerequisites, show who owns it and pass its result to a reviewer.','/seneschal/','Seneschal'],
@@ -12,34 +11,32 @@ const topics=[
 export function attachGuide(frame){
  const doc=frame.contentDocument,log=doc?.querySelector('#ai-chat-log');
  if(!log)return;
- let timer,note;
- function show(){
+ let note;
+ function show(error){
   if(!frame.isConnected||note)return;
   const question=Array.from(log.querySelectorAll('.ai-message-user')).at(-1)?.textContent||'';
-  const [,text,href,title]=topics.find(([test])=>test.test(question))||[null,'You can browse Sadeq’s projects and contact details while chat is unavailable.','/#work','Portfolio'];
+  const topic=topics.find(([test])=>test.test(question));
+  if(!topic)return;
+  const [,text,href,title]=topic;
   note=doc.createElement('aside');note.className='ai-message ai-message-bot';
   note.setAttribute('data-local-note','');note.setAttribute('role','status');
   const label=doc.createElement('strong');label.textContent='Saved portfolio note · no AI';
   const link=doc.createElement('a');link.textContent=title+' ↗';link.href=href;link.target='_blank';link.rel='noopener';link.style.cssText='color:inherit;text-decoration:underline';
   note.append(label,doc.createElement('br'),text,doc.createElement('br'),link);
-  log.append(note);log.scrollTop=log.scrollHeight
+  log.insertBefore(note,error);log.scrollTop=log.scrollHeight
  }
  const observer=new MutationObserver(changes=>{
   for(const record of changes)for(const item of record.addedNodes){
-   if(!item.classList||item.hasAttribute('data-local-note'))continue;
-   if(item.classList.contains('ai-message-thinking')){
-    clearTimeout(timer);note=null;timer=setTimeout(show,6000)
-   }else if(item.classList.contains('ai-message-error')){
-    clearTimeout(timer);show();
-    if(note)log.append(note);
-    log.scrollTop=log.scrollHeight
+   if(!item.classList||item.hasAttribute('data-local-note')||item.parentNode!==log)continue;
+   if(item.classList.contains('ai-message-error')){
+    show(item)
    }else if(item.classList.contains('ai-message-bot')){
-    clearTimeout(timer);note?.remove();note=null
+    note?.remove();note=null
    }
   }
  });
  observer.observe(log,{childList:true});
- doc.defaultView.addEventListener('pagehide',()=>{clearTimeout(timer);observer.disconnect()},{once:true})
+ doc.defaultView.addEventListener('pagehide',()=>observer.disconnect(),{once:true})
 }
 document.addEventListener('load',event=>{
  if(event.target.matches?.('iframe.studio-assistant-frame')&&event.target.contentWindow.location.origin===location.origin)attachGuide(event.target)
