@@ -1,6 +1,6 @@
 /* Local portfolio adapter for the original Afterlight Cinema renderer.
    This page deliberately leaves the native host and audio bridge behind. */
-import './assets/afterlight-cinema.js';
+// Fetch the renderer only as the interactive preview comes into view.
 
 const demo = document.querySelector('.afterlight-demo');
 if (demo) {
@@ -14,7 +14,7 @@ if (demo) {
   const lightingButtons = [...demo.querySelectorAll('[data-lighting]')];
   const effectButtons = [...demo.querySelectorAll('[data-effect]')];
   const context = canvas.getContext('2d', { alpha: false });
-  const engine = window.AfterlightCinema?.create();
+  let engine, rendererImport, selection = 0;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const scenes = {
     city: { name: 'Canal City', water: { x: 430, y: 455 }, action: 'Send the train', actionStatus: 'Train set in motion.' },
@@ -115,11 +115,12 @@ if (demo) {
     controls();
   }
 
-  function loadScene(id) {
-    if (!scenes[id] || !engine || !context) return;
+  async function loadScene(id) {
+    if (!scenes[id] || !context) return;
     selected = id;
     if (requested === id) { sync(true); return; }
     requested = id;
+    const generation = ++selection;
     activeTime = 0;
     isLightOn = true;
     ready = false;
@@ -130,8 +131,24 @@ if (demo) {
     stage.dataset.ready = 'false';
     report('Loading ' + scenes[id].name + ' from local artwork.');
     sync();
+    try {
+      if (!engine) {
+        rendererImport ||= import('./assets/afterlight-cinema.js');
+        await rendererImport;
+        if (generation !== selection) return;
+        engine = window.AfterlightCinema.create();
+      }
+    } catch {
+      if (generation !== selection) return;
+      rendererImport = null;
+      requested = null;
+      failed = true;
+      report('The scene could not load. Choose a scene to try again.');
+      sync();
+      return;
+    }
     engine.select(id, () => {
-      if (selected !== id) return;
+      if (generation !== selection) return;
       ready = engine.ready();
       failed = !ready;
       report(ready
@@ -176,7 +193,7 @@ if (demo) {
   window.addEventListener('pageshow', () => { pageActive = true; sync(true); });
 
   controls();
-  if (!engine || !context) {
+  if (!context) {
     failed = true;
     report('The local renderer is unavailable. The application capture remains visible.');
   } else if ('IntersectionObserver' in window) {

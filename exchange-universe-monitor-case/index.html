@@ -2,13 +2,19 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1120">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self'; style-src-attr 'none'; font-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms; media-src 'self' blob: data:; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="preload" as="image" imagesrcset="/atelier/studies/exchange-universe-monitor-case-480.webp 480w, /atelier/studies/exchange-universe-monitor-case-720.webp 720w, /atelier/studies/exchange-universe-monitor-case-880.webp 880w, /assets/exchange-monitor-dashboard.webp 1600w" imagesizes="(max-width: 860px) 88vw, (max-width: 1100px) 44vw, (min-width: 1750px) 850px, 47vw" fetchpriority="high">
+<link rel="preload" href="/atelier/newsreader-atelier-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/portfolio-theme.js?v=local-clock-1" data-page-theme></script>
 <!-- studio-release-seo:start -->
 <title>Exchange Universe Monitor | Browser QA | Sadeq Rezai</title>
 <meta name="description" content="A personal monitor that runs scheduled Playwright browser checks on Exchange Universe, records results and screenshots, and supports incident email.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://rammeshgar.github.io/exchange-universe-monitor-case/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self'; style-src-attr 'none'; font-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms; media-src 'self' blob: data:; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Sadeq Rezai — The Atelier">
 <meta property="og:locale" content="en_US">
@@ -41,7 +47,7 @@
       "isPartOf": {
         "@id": "https://rammeshgar.github.io/#website"
       },
-      "dateModified": "2026-12-06T06:30:00+01:00",
+      "dateModified": "2027-01-02T02:03:00+01:00",
       "mainEntity": {
         "@id": "https://rammeshgar.github.io/exchange-universe-monitor-case/#case-study"
       }
@@ -55,7 +61,7 @@
       "image": [
         "https://rammeshgar.github.io/assets/social/exchange-universe-monitor-case-atelier.png"
       ],
-      "dateModified": "2026-12-06T06:30:00+01:00",
+      "dateModified": "2027-01-02T02:03:00+01:00",
       "mainEntityOfPage": {
         "@id": "https://rammeshgar.github.io/exchange-universe-monitor-case/#webpage"
       },
@@ -89,7 +95,6 @@
 </script>
 <script defer src="/assets/portfolio-analytics.js?v=20261122"></script>
 <!-- studio-release-seo:end -->
-<meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="/studio-case.css">
   <link rel="stylesheet" href="/studio-v3-studies.css">
@@ -99,30 +104,38 @@
   <link rel="stylesheet" href="/studio-assistant.css">
   <script type="module" src="/studio-assistant.mjs"></script>
   <link rel="stylesheet" href="/studio-professional.css">
+  <link rel="stylesheet" href="/atelier/casework.css">
+  <script type="module" src="/atelier/casework.mjs"></script>
+  <script type="module" src="/atelier/guide.mjs?v=gallery-1"></script>
 </head>
-<body class="case-studio">
+<body class="case-studio" data-study-page="exchange-universe-monitor-case">
   <a class="skip" href="#main">Skip to case study</a>
   <header class="case-top"><div class="case-shell case-header">
     <a class="brand" href="/"><img src="/favicon.svg" alt="" width="39" height="39"><span>Sadeq Rezai<small>The Atelier</small></span></a>
     <nav class="case-nav" aria-label="Project navigation"><a href="/#work">Selected work</a><a href="#workflow">Workflow</a><a href="#alerts">Alerts</a><a href="#coverage">Coverage</a></nav>
-    <button type="button" data-case-theme aria-label="Switch color theme">Night</button>
+    <a class="studio-assistant-launcher" data-studio-assistant href="/digital-twin-demo/?topic=monitor" aria-label="AI assistant — ask Sadeq’s digital twin"><span class="studio-assistant-symbol"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 9v4m4-8v12m4-15v18m4-13v8m4-6v4"/></svg></span><span>AI assistant</span></a>
+      <button type="button" data-case-theme aria-label="Switch color theme">Night</button>
   </div></header>
   <main id="main">
-    <section class="case-shell case-intro" aria-labelledby="project-title">
-      <p class="case-kicker"><span>◇ 02 / Independent project</span><span>Browser monitoring · Playwright · GitHub Actions</span></p>
-      <div class="case-hero-grid"><div>
-        <h1 id="project-title">Exchange Universe<br><em>Monitor.</em></h1>
-        <p class="case-lead">I built a separate monitor for the currency atlas. It exercises the public app, records what the browser saw and keeps failed runs available for investigation.</p>
-        <div class="case-actions"><a class="case-button primary" href="https://rammeshgar.github.io/exchange-universe-monitor/" target="_blank" rel="noopener noreferrer">Open live dashboard</a><a class="case-link" href="#workflow">Follow a check</a><a class="case-link" href="https://github.com/Rammeshgar/exchange-universe-monitor" target="_blank" rel="noopener noreferrer">Source code</a></div>
-      </div><aside class="case-note monitor-aside"><p class="case-kicker">The problem</p><p>A homepage can load while its conversion or export fails.</p><p class="monitor-small">The runner follows the same controls a visitor uses.</p></aside></div>
-
+    <section aria-labelledby="project-title" class="study-intro" data-study="exchange-universe-monitor-case">
+      <div class="study-lead">
+        <p class="study-kicker"><span>02</span> Browser automation</p>
+        <h1 id="project-title">Exchange<br> Monitor</h1>
+        <p class="study-description">The homepage can load while the converter is broken. My monitor opens the app in a browser, changes the amount and checks the result.</p>
+        <div class="study-actions"><a href="https://rammeshgar.github.io/exchange-universe-monitor/" target="_blank" rel="noopener noreferrer">Dashboard ↗</a><a href="#workflow">Workflow ↓</a><a href="https://github.com/Rammeshgar/exchange-universe-monitor" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
+      </div>
+      <figure class="study-shot">
+        <a class="study-image" href="/assets/exchange-monitor-dashboard.webp" aria-label="Enlarge Exchange Monitor capture"><img src="/assets/exchange-monitor-dashboard.webp" srcset="/atelier/studies/exchange-universe-monitor-case-480.webp 480w, /atelier/studies/exchange-universe-monitor-case-720.webp 720w, /atelier/studies/exchange-universe-monitor-case-880.webp 880w, /assets/exchange-monitor-dashboard.webp 1600w" sizes="(max-width: 860px) 88vw, (max-width: 1100px) 44vw, (min-width: 1750px) 850px, 47vw" alt="Exchange Universe Monitor with smoke, regression and conversion status beside the pass/fail timeline" width="1600" height="900" fetchpriority="high" decoding="async">
+          <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M10 6V14M6 10H14"/></svg></span>
+        </a>
+        <figcaption>Dashboard · 6 December 2026 · Recorded runs</figcaption>
+      </figure>
       <dl class="case-summary" aria-label="Project at a glance">
         <div><dt>My role</dt><dd>Test design, scheduling and evidence dashboard</dd></div>
         <div><dt>Stack</dt><dd>Playwright · Node.js · GitHub Actions</dd></div>
-        <div><dt>Problem</dt><dd>A successful page load did not prove conversion, chart or export behaviour.</dd></div>
-        <div><dt>Outcome</dt><dd>Two scheduled suites publish three visible lanes, with retained results and screenshots.</dd></div>
+        <div><dt>Problem</dt><dd>Page availability alone missed errors in charts, conversions and downloads.</dd></div>
+        <div><dt>Outcome</dt><dd>Two scheduled suites publish results and keep screenshots from failed runs.</dd></div>
       </dl>
-      <figure class="case-plate monitor-hero-plate"><div class="plate-meta"><span>PRODUCTION MONITOR / RECORDED RUNS</span><span>Timeline · run details · evidence</span></div><img class="case-media" src="/assets/exchange-monitor-dashboard.webp" alt="Exchange Universe Monitor with smoke, regression and conversion status beside the pass/fail timeline" width="1600" height="900" fetchpriority="high" decoding="async"><figcaption>Public dashboard captured 6 December 2026. Last recorded runs passed, but the dashboard reports delayed checks; open the live page for current results.</figcaption></figure>
     </section>
 
     <section class="case-shell case-chapter" id="coverage" aria-labelledby="coverage-title">
@@ -137,8 +150,8 @@
     <section class="case-shell case-chapter" id="workflow" aria-labelledby="workflow-title">
       <header class="case-section-head"><div><p class="case-kicker">02 / Inside the monitor</p><h2 id="workflow-title">From check <em>to evidence.</em></h2></div><p>The map shows where a run goes. The guide walks through the same five stages; choose a component or let the sequence repeat.</p></header>
       <div class="case-explainers" data-guide-protocol="monitor">
-        <section class="case-panel" id="panel-map" aria-labelledby="map"><div class="case-toolhead"><h3 id="map" tabindex="-1">Monitoring system map</h3><a class="case-link" href="/exchange-universe/monitor-workflow.html?view=map" target="_blank" rel="noopener">Full-size map</a></div><p>Choose a responsibility to read its role and inspect the matching implementation.</p><iframe id="system-map" src="/exchange-universe/monitor-workflow.html?view=map&amp;layout=compact" title="Exchange Universe Monitor system map: browser, results, dashboard and configured alerts" loading="lazy" referrerpolicy="no-referrer"></iframe></section>
-        <section class="case-panel" id="panel-guide" aria-labelledby="guide"><div class="case-toolhead"><h3 id="guide" tabindex="-1">Watch a browser check</h3><a class="case-link" href="/exchange-universe/monitor-workflow.html?view=guide" target="_blank" rel="noopener">Full-size guide</a></div><p>The illustrated sequence repeats. Pause to hold a stage; select a step to read its details.</p><iframe id="animated-guide" data-src="/exchange-universe/monitor-workflow.html?view=guide&amp;layout=compact" title="Animated exchange monitor workflow" referrerpolicy="no-referrer"></iframe><noscript><p><a href="/exchange-universe/monitor-workflow.html?view=guide">Open the full guide</a></p></noscript></section>
+        <section class="case-panel" id="panel-map" aria-labelledby="map"><div class="case-toolhead"><h3 id="map" tabindex="-1">Monitoring system map</h3><a class="case-link" href="/exchange-universe/monitor-workflow.html?view=map" target="_blank" rel="noopener">Full-size map</a></div><p>Choose a responsibility to read its role and inspect the matching implementation.</p><template data-figure><iframe id="system-map" data-src="/exchange-universe/monitor-workflow.html?view=map&amp;layout=compact" title="Exchange Universe Monitor system map: browser, results, dashboard and configured alerts" loading="lazy" referrerpolicy="no-referrer"></iframe></template></section>
+        <section class="case-panel" id="panel-guide" aria-labelledby="guide"><div class="case-toolhead"><h3 id="guide" tabindex="-1">Watch a browser check</h3><a class="case-link" href="/exchange-universe/monitor-workflow.html?view=guide" target="_blank" rel="noopener">Full-size guide</a></div><p>The illustrated sequence repeats. Pause to hold a stage; select a step to read its details.</p><template data-figure><iframe id="animated-guide" data-src="/exchange-universe/monitor-workflow.html?view=guide&amp;layout=compact" title="Animated exchange monitor workflow" referrerpolicy="no-referrer"></iframe></template><noscript><p><a href="/exchange-universe/monitor-workflow.html?view=guide">Open the full guide</a></p></noscript></section>
       </div>
       <p class="case-note">These teaching views do not run tests, read an actual run or send an email. They explain the public implementation.</p>
     </section>

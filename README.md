@@ -2,7 +2,7 @@
 
 [Visit the portfolio](https://rammeshgar.github.io/) · [GitHub profile](https://github.com/Rammeshgar) · [LinkedIn](https://www.linkedin.com/in/sadeqrezai/)
 
-I work on implementation and QA automation: software configuration, browser and API validation, and internal data tools. This portfolio documents selected professional and independent work, including my previous configuration and validation work at FRAIA (Apr 2025–Sep 2026) and data analysis at Peroptyx (Jul 2024–Jul 2025).
+I work in implementation and QA automation. At FRAIA I configured client workflows and tested them in browsers and through APIs. At Peroptyx I checked map data and local search results. The projects below show how I use those skills in software I build and maintain.
 
 ![Sadeq Rezai and his digital twin](assets/social/working-studio-atelier.png)
 
@@ -20,7 +20,9 @@ I work on implementation and QA automation: software configuration, browser and 
 ## What is interactive
 
 - The homepage opens with a portrait rendered from the original character. It uses a still for reduced motion. The conversation and microphone start only on request.
-- Change a currency, introduce a rounding error or release a task dependency. The demonstrations use sample data. Open All projects for all six case studies, including the archived QA work.
+- Choose EUR, GBP or USD in the currency atlas. The next section uses the same fixed example. Move the rounding difference from 0.02 to 0.03 Ft to see where the monitor would flag a failure.
+- Give the Seneschal test agent a build and a machine in either order. The buttons illustrate dependencies. The board capture opens separately.
+- Open Work for all six case studies. Each starts with the problem, my role, the tools and the outcome. The FRAIA checks are archived.
 - The Atelier assistant shares day and night settings with the portfolio. Text remains available without the 3D scene. A delayed or failed request can show a labelled saved project note.
 - Homepage files live under atelier/. The avatar and voice interface are served by the separate digital-twin-demo repository.
 
@@ -43,16 +45,18 @@ Open `http://localhost:8080/`. To exercise the embedded assistant locally, serve
 | Files | Responsibility |
 | --- | --- |
 | index.html, atelier/exposure.css, atelier/exposure.mjs | Homepage, gallery, theme and interactions. |
-| atelier/bust.mjs, atelier/orbit.mjs, atelier/danube.mjs | Portrait, globe and animated scenery. |
+| `atelier/bust.mjs`, `atelier/orbit.mjs` | Portrait and currency routes. |
+| `atelier/danube.mjs`, `atelier/crossings.mjs`, `atelier/quays.mjs` | Intro, chapter transitions and the Budapest skyline. |
+| `atelier/casework.css`, `atelier/casework.mjs`, `atelier/studies/` | Case openings, responsive captures, zoom and the phone view. |
 | `studio-case.css`, `studio-case.mjs`, `studio-v3-studies.css` | Shared case-study layout and interactions. |
 | Individual case-study directories | Project content, guides and system maps. |
 | `studio-extras.css`, `studio-extras.mjs` | Optional background music and original film. |
 | `studio-assistant.css`, `studio-assistant.mjs` | Shared, on-request Digital Twin launcher, same-origin modal and cleanup lifecycle. |
 | `assets/portfolio-analytics.js`, `robots.txt`, `sitemap.xml` | Shared analytics configuration and search discovery. |
 
-The November 2026 redesign was published and checked against the live site. The final release audit passed 23 interaction checks, 83 deployment checks and both desktop and mobile Lighthouse accessibility, Best Practices and SEO audits. Lab performance scores were 98 on desktop and 99 on mobile; results vary with hardware and network conditions.
+The [January 2027 revision](docs/design-history-2027-01-02-atelier.md) records the current interactions and what to check locally. The earlier film and its performance results belong to the November 2026 release.
 
-Analytics uses the existing GA4 and Microsoft Clarity setup, respects DNT/GPC, and does not initialize in local previews or embedded guides. The site does not include a private CV; the Request CV action opens an email request. Provider secrets belong on the backend.
+The existing GA4 and Microsoft Clarity setup respects DNT and GPC. Local previews and embedded guides skip analytics. Request CV opens an email request. The private CV and provider credentials stay out of the site.
 
 Previous design revisions, including the earlier film-based homepage and guide build notes, are recorded in the [design history](docs/design-history-through-2026-11-07.md) and the other [project documentation](docs/).
 

@@ -1,4 +1,5 @@
-import {atmosphere} from './danube.mjs?v=tilt1';
+import {atmosphere} from './danube.mjs?v=river2';
+import {crossings} from './crossings.mjs';
 const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)],html=document.documentElement;
 const sections=all('main section'),reduce=matchMedia('(prefers-reduced-motion:reduce)'),phone=matchMedia('(max-aspect-ratio:1/1),(max-width:720px)'),short=matchMedia('(min-aspect-ratio:1/1) and (max-height:590px)');
 const contents=$('#contents'),capture=$('#capture');
@@ -13,39 +14,86 @@ for(const dialog of [contents,capture]){
  dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 }
 all('.screen').forEach(button=>button.onclick=()=>{
- const full=capture.querySelector('img');full.src=button.dataset.image;full.alt=button.querySelector('img').alt;capture.showModal()
+ const full=capture.querySelector('img');
+ const agent=button.closest('#seneschal');
+ full.src=button.dataset.image;
+ full.alt=agent?'Agent board showing sample tasks across planned, active and completed columns':'Smoke, regression and conversion timelines in Exchange Monitor';
+ $('#image-caption').textContent=agent?'Seneschal · Sample tasks on the agent board':'Exchange Monitor · Recorded dashboard, separate from the demo';
+ capture.showModal()
 });
-let error=false,locks=[false,false],currency=0;
-const routes=[['€',400,'Frankfurt'],['£',470,'London'],['$',365,'New York']];
+let offset=0,locks=[false,false],currency=0;
+const routes=[['€',400,'Frankfurt','EUR'],['£',470,'London','GBP'],['$',365,'New York','USD']];
+const slider=$('#offset'),dial=$('.needle'),fault=$('.fault');
+const money=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+const svgNS='http://www.w3.org/2000/svg';
+function path(parent,d,attrs){
+ const node=document.createElementNS(svgNS,'path');
+ for(const [k,v] of Object.entries({d,...attrs}))node.setAttribute(k,v);
+ parent.append(node);return node
+}
+function markScale(){
+ const divisions=document.createDocumentFragment();
+for(let j=0;j<=60;j++){
+ const major=j%5===0,angle=j*4-120;
+ path(divisions,'M280 63v'+(major?15:7),{transform:'rotate('+angle+' 280 271)',opacity:major?.9:.38,'stroke-width':major?2:1});
+ if(j%10===0){
+  const n=document.createElementNS(svgNS,'text'),r=angle*Math.PI/180;
+  n.setAttribute('x',280+157*Math.sin(r));n.setAttribute('y',277-157*Math.cos(r));
+  n.setAttribute('text-anchor','middle');n.setAttribute('stroke','none');n.setAttribute('fill',j===10?'var(--ok)':'currentColor');
+  n.textContent=(j/500).toFixed(2);divisions.append(n);
+ }
+}
+ $('#divisions').append(divisions)
+}
+// The check operates on hundredths of a forint, so exactly .02 passes.
 function calculate(){
- html.classList.toggle('error',error);
- const [symbol,rate,from]=routes[currency];
- const expected=rate*20000,amount=expected+(error?12:0),pass=Math.abs(amount-expected)<=2;
- const goal=(expected/100).toLocaleString('en-US')+' Ft';
- const row=$('.numbers').children;row[0].textContent=symbol+'100';row[1].textContent=(rate*100).toLocaleString('en-US')+' Ft';row[2].textContent=symbol+'200';
- $('#actual').textContent=(amount/100).toLocaleString('en-US')+' Ft';
- $('#result').textContent=pass?from+' → Budapest · Demo rate '+rate+' Ft / '+symbol:'Fail · Expected '+goal+'.';
- $('#test').textContent=pass?'Demo passed · '+goal+' as expected.':'Demo failed · 0.12 Ft exceeds 0.02 Ft.';
- $('.reading').textContent=pass?'✓  Conversion passed':'×  Conversion failed';
- all('.fault').forEach(el=>{el.textContent=error?'Reset demo':'Add an error';el.setAttribute('aria-pressed',String(error))})
+ const [symbol,rate,from,code]=routes[currency];
+ const expected=rate*20000,amount=expected+offset,pass=Math.abs(amount-expected)<=2;
+ const difference=(offset/100).toFixed(2);
+ html.classList.toggle('error',!pass);
+ const row=$('.numbers').children;row[0].textContent=symbol+'100';row[1].textContent=money.format(rate*100)+' Ft';row[2].textContent=symbol+'200';
+ $('#actual').textContent=money.format(amount/100)+' Ft';
+ $('.map-note b').textContent=code;
+ $('#result').textContent=from+' → Budapest · '+(offset?pass?'Within 0.02 Ft.':'Off by '+difference+' Ft.':'Demo rate '+rate+' Ft / '+symbol);
+ $('#test').textContent=(pass?'Pass':'Fail')+' · '+difference+' Ft '+(pass?'≤':'>')+' 0.02 Ft limit.';
+ $('#test').setAttribute('aria-label',(pass?'Pass. ':'Fail. ')+difference+' forints '+(pass?'is within':'exceeds')+' the limit of 0.02 forints.');
+ $('#delta').textContent=difference;
+ $('#verdict').textContent=pass?'Pass':'Fail';
+ dial.setAttribute('transform','rotate('+(offset*20-120)+' 280 271)');
+ slider.value=String(offset);slider.setAttribute('aria-valuetext',difference+' Ft, '+(pass?'pass':'fail'));
+ slider.style.setProperty('--pos',offset/12*100+'%');
+ fault.textContent=offset?'Reset demo':'Add 0.12 Ft';
+ fault.setAttribute('aria-describedby','result');
  wake()
 }
-all('.fault').forEach(b=>b.onclick=()=>{error=!error;calculate()});
+fault.onclick=()=>{offset=offset?0:12;calculate()};
+slider.oninput=()=>{offset=slider.valueAsNumber;calculate()};
 all('.routes button').forEach((el,i)=>el.onclick=()=>{
  currency=i;all('.routes button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===currency)));calculate()
 });
+const diagram=$('.network'),traces=$('#filaments');
+function traceWires(){
+ const fragment=document.createDocumentFragment();
+ for(let i=0;i<2;i++){
+ const y=i?332:108;
+ for(let j=-13;j<=13;j++){
+  const bend=j*5;
+  path(fragment,'M104 '+(y+bend*.66)+' C318 '+(y+bend*1.35)+' 261 '+(220-bend*.86)+' 458 '+(220+bend*.48),{'data-line':i,opacity:j%5?.21:.51,'stroke-width':j%5?.9:1.3});
+ }
+}
+ traces.append(fragment)
+}
 function gates(){
  const [a,b]=locks;
  all('.locks button').forEach((el,i)=>el.setAttribute('aria-pressed',String(locks[i])));
- all('.flow span').forEach((el,i)=>el.classList.toggle('on',[a,b,a&&b][i]));
- screens[1].querySelectorAll('[data-trace]').forEach(el=>{
-  el.classList.toggle('lit',[a,b,a&&b,a&&b][el.dataset.trace]);
- });
- $('.flow span:last-child').textContent=a&&b?'✓  Ready':'03  Test';
- $('#gate').textContent=a&&b?'Ready · Testing can start.':a?'Waiting for the machine.':b?'Waiting for the build.':'Waiting for both.'
+ all('[data-line]').forEach(el=>el.classList.toggle('lit',locks[el.dataset.line]));
+ diagram.classList.toggle('ready',a&&b);
+ $('.agent b').textContent=a&&b?'Ready':'Blocked';
+ $('#gate').textContent=a&&b?'Ready · Testing can start.':a?'Waiting for the machine.':b?'Waiting for the build.':'Waiting for both.';
+ $('#reset').disabled=!a&&!b
 }
 all('.locks button').forEach((el,i)=>el.onclick=()=>{locks[i]=!locks[i];gates()});
-$('#reset').onclick=()=>{locks=[false,false];gates()};
+$('#reset').onclick=()=>{locks=[false,false];gates();$('.locks button').focus({preventScroll:true})};
 function localTime(){$('#hello time').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Budapest',hour:'2-digit',minute:'2-digit'}).format(new Date())}
 localTime();setInterval(localTime,30000);
 const icon=path=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">'+path+'</svg>';
@@ -61,83 +109,89 @@ $('#theme').onclick=()=>PortfolioTheme.toggle();
 document.addEventListener('portfolio-theme-change',theme);
 let paused=reduce.matches||navigator.connection?.saveData===true,frame=0,last=0,time=0;
 let mx=0,my=0,active=false;
-const live=new Set(),assets=new Map(),bar=$('.bar');
+const live=new Set(),assets=new Map();
 const sets=[0,1,4],screens=all('.instrument'),light=$('.canal div');
 const air=[0,6,7].map(i=>[i,atmosphere(sections[i],i)]);
 const picture=$('.canal canvas'),ctx=picture.getContext('2d');
 let engine,loading,sceneName='city',sceneReady=false,filmTime=0,previousPaint=-100,playUntil=0;
 const settings={palette:'nocturne',weather:'clear',intensity:44,quality:15,windows:true,parallax:false,reduced:false,worldActivity:68,worldGlow:61,worldFeature:true,musicStrength:0};
-function selectPlace(){
+let filmRevision=0,sceneLoaded=Promise.resolve(false),settleScene;
+const film=$('#afterlight'),sceneLink=$('#scene'),caption=film.querySelector('p');
+const sceneCopy={
+ city:'Tap the canal for ripples, the glasshouse for light, or send a train across the bridge.',
+ observatory:'Tap the lake for ripples, switch the lights or send a meteor across the sky.'
+};
+function filmFailure(){
  sceneReady=false;
- engine.select(sceneName,()=>{
-  sceneReady=engine.ready();
-  if(sceneReady){
-   if(sceneName==='city')engine.effect('train',filmTime-1.6);
-   picture.style.opacity=1
-  }else picture.style.removeProperty('opacity');
-  wake()
+ picture.style.removeProperty('opacity');
+ film.removeAttribute('aria-busy');
+ caption.textContent='The moving scene couldn’t load. The case study has the full collection.';
+ $('.effects').hidden=true;sceneLink.hidden=true
+}
+function selectPlace(){
+ if(!engine)return;
+ const generation=++filmRevision;
+ settleScene?.(false);
+ sceneReady=false;film.setAttribute('aria-busy','true');
+ sceneLoaded=new Promise(resolve=>{
+  settleScene=resolve;
+  engine.select(sceneName,()=>{
+   if(generation!==filmRevision){resolve(false);return}
+   sceneReady=engine.ready();film.removeAttribute('aria-busy');
+   if(sceneReady){
+    $('.effects').hidden=false;sceneLink.hidden=false;
+    const primary=$('.effects button'),city=sceneName==='city';
+    primary.dataset.effect=city?'train':'meteor';primary.textContent=city?'Run train':'Meteor';
+    sceneLink.textContent=city?'Observatory ⇄':'Canal ⇄';
+    caption.textContent=sceneCopy[sceneName];
+    $('[data-effect=light]').setAttribute('aria-pressed','true');
+    if(city&&!paused)engine.effect('train',filmTime-1.6);
+    previousPaint=-100;picture.style.opacity=1;
+   }else filmFailure();
+   resolve(sceneReady);wake()
+  })
  })
 }
 async function loadFilm(){
- if(engine)return;
  if(!loading)loading=import('/assets/afterlight-cinema.js').then(()=>{
   engine=window.AfterlightCinema.create();selectPlace()
- }).catch(()=>{picture.style.removeProperty('opacity');$('#afterlight p').textContent='The animated scene couldn’t load. Open the case study to see the collection.'});
- return loading
+ }).catch(filmFailure);
+ await loading;return sceneLoaded
 }
-$('#scene').onclick=async()=>{
- if(!engine)await loadFilm();
- if(!engine)return;
- sceneName=sceneName==='city'?'observatory':'city';selectPlace();
- $('#scene').textContent=sceneName==='city'?'Observatory ⇄':'Canal ⇄';
- const primary=$('.effects button');
- primary.dataset.effect=sceneName==='city'?'train':'meteor';
- primary.textContent=sceneName==='city'?'Run train':'Meteor';
- $('#afterlight p').textContent=sceneName==='city'?'Send a train across the bridge or tap the water to make ripples.':'Watch the stars from the observatory. Tap the lake to make ripples.'
+sceneLink.onclick=async()=>{
+ if(!engine&&!(await loadFilm()))return;
+ sceneName=sceneName==='city'?'observatory':'city';selectPlace()
 };
-all('.effects button').forEach(el=>el.onclick=async()=>{
- if(!engine)await loadFilm();
- if(!engine)return;
- // Explicit playback here is local and finite. It never unpauses the page.
- if(paused)playUntil=filmTime+({train:9,lantern:10,meteor:5,rain:5}[el.dataset.effect]);
- if(el.dataset.effect==='rain'){
-  const rain=settings.weather!=='rain';settings.weather=rain?'rain':'clear';el.setAttribute('aria-pressed',String(rain))
- }else engine?.effect(el.dataset.effect,filmTime);
- wake()
-});
-$('#afterlight').addEventListener('pointerdown',e=>{
- if(!sceneReady||e.target.closest('.copy'))return;
- const r=picture.getBoundingClientRect(),scale=Math.max(r.width/960,r.height/540);
- if(e.clientY>r.bottom)return;
- if(paused)playUntil=filmTime+5;
- const x=(e.clientX-r.left+(960*scale-r.width)*.7)/scale,y=(e.clientY-r.top+(540*scale-r.height)/2)/scale;
- engine.effect(y>307?'water':'meteor',filmTime,{x,y});wake()
-});
-// Route lines behind each product. The monitor pulse and the two incoming
-// prerequisites share the state of their corresponding demonstration.
-screens.forEach((screen,index)=>{
- const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
- svg.setAttribute('viewBox','0 0 1000 800');svg.setAttribute('aria-hidden','true');
- const traces=index?[
-  'M85 148H255L337 230H491L598 337H1120',
-  'M130 660H254L397 517H568L725 360H1160',
-  'M330 745H563L725 583H1060',
-  'M480 102H755L945 292H1060'
- ]:[
-  'M30 408H104L124 361L163 480L194 255L230 436L258 408H1090',
-  'M165 198H287V147H428V174H700V113H870V184H1130',
-  'M142 608H233V660H315V590H410V621H870V672H1100'
- ];
- traces.forEach((d,i)=>{
-  const path=document.createElementNS(ns,'path');
-  for(const [k,v] of Object.entries({d,fill:'none',stroke:index?'#7ce4d8':'#96c4ff','stroke-width':'1.4',opacity:'.45'}))path.setAttribute(k,v);
-  path.dataset.trace=i;svg.append(path);
-  const runner=path.cloneNode();runner.classList.add('runner');runner.setAttribute('opacity','1');runner.setAttribute('stroke-width','2.3');runner.style.animationDelay=-i*1.83+'s';svg.append(runner);
-  if(index)for(const p of [0,.16,.42,.71]){
-   const {x,y}=path.getPointAtLength(p*path.getTotalLength()),pin=document.createElementNS(ns,'circle');
-   pin.dataset.trace=i;pin.setAttribute('cx',x);pin.setAttribute('cy',y);pin.setAttribute('r',p?3:6);pin.setAttribute('fill','#88eadb');svg.append(pin)
+async function perform(kind,point){
+ if(!sceneReady&&!(await loadFilm()))return;
+ if(kind==='rain'){
+  const rain=settings.weather!=='rain';settings.weather=rain?'rain':'clear';
+  $('[data-effect=rain]').setAttribute('aria-pressed',String(rain))
+ }else{
+  if(kind==='light'){
+   const lights=$('[data-effect=light]');
+   lights.setAttribute('aria-pressed',String(lights.getAttribute('aria-pressed')!=='true'))
   }
- });screen.prepend(svg)
+  engine.effect(kind,filmTime,point)
+ }
+ if(paused){
+  // A deliberate action plays only this brief effect. The global pause stays on.
+  const length={train:9,lantern:10,meteor:5,rain:5,water:4,light:0}[kind]||0;
+  playUntil=Math.max(playUntil,filmTime+length)
+ }
+ previousPaint=-100;wake()
+}
+all('.effects button').forEach(el=>el.onclick=()=>perform(el.dataset.effect));
+film.addEventListener('click',e=>{
+ if(e.target.closest('.copy'))return;
+ const r=picture.getBoundingClientRect(),scale=Math.max(r.width/960,r.height/540);
+ if(e.clientY>r.bottom||e.clientY<r.top)return;
+ const x=(e.clientX-r.left+(960*scale-r.width)*.7)/scale,y=(e.clientY-r.top+(540*scale-r.height)/2)/scale;
+ const city=sceneName==='city';
+ if(x>(city?718:636)&&y>240)return perform('light');
+ if(y>(city?350:300))return perform('water',{x,y});
+ if(y>258&&city)return perform('train');
+ return perform(y>151?'lantern':'meteor')
 });
 const busy=()=>document.hidden||!!$('dialog[open]');
 const select=i=>i===1?'planet':'portrait';
@@ -167,7 +221,7 @@ function paint(now){
   if(live.has(5)&&sceneReady)engine.draw(ctx,filmTime,settings,{level:0},{x:0,y:0})
  }
  if(live.has(5)){
-  if(!engine&&!paused)loadFilm();
+  if(!loading&&!paused)loadFilm();
  }
  for(const i of sets){
   if(!live.has(i))continue;
@@ -189,8 +243,8 @@ function paint(now){
   }
   const narrow=phone.matches&&!short.matches;
   const x=tiltOn?tiltX:Math.min(1,Math.max(-1,(mx/innerWidth-(narrow?.5:.73))*(narrow?2:1.75)));
-  const y=tiltOn?tiltY:Math.min(1,Math.max(-1,(my/h-.45)*2));
-  rec.draw(rec.r,{w,h,dt:paused?0:step,time,currency,active:(active||tiltOn)&&!paused,day:html.dataset.theme==='light',x,y,twin:i===4,phone:narrow,short:short.matches});
+  const y=tiltOn?tiltY:Math.min(1,Math.max(-1,((my-host.getBoundingClientRect().top)/h-.45)*2));
+  rec.draw(rec.r,{w,h,dt:paused?0:step,time,currency,error:offset>2,active:(active||tiltOn)&&!paused,day:html.dataset.theme==='light',x,y,twin:i===4,phone:narrow,short:short.matches});
   if(!host.classList.contains('painted'))host.classList.add('painted');
   running=true
  }
@@ -204,17 +258,19 @@ const io=new IntersectionObserver(entries=>{
   // Avoid waking WebGL when only the boundary intersects the viewport.
   const visible=e.isIntersecting && e.intersectionRatio >= (i===1 ? .16 : .005);
   if(visible)live.add(i);else live.delete(i);
-  if(i===0)bar.classList.toggle('scrolled',e.intersectionRatio<.87);
+  
   if(e.intersectionRatio>.49)links.forEach((a,j)=>{if(j===i)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})
  }wake()
 },{threshold:[0,.005,.16,.49,.87]});
 sections.forEach(s=>io.observe(s));
-// Preload both adjacent dashboard captures as the visitor enters the work.
+// Still views are sufficient for no-motion mode and slow or unsupported GPUs.
 const nearby=new IntersectionObserver(entries=>{
- if(!entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.08))return;
- for(const img of all('.screen img[data-src]'))img.src=img.dataset.src;
- nearby.disconnect();
-},{threshold:.08});
+ for(const e of entries)if(e.isIntersecting){
+  e.target.classList.add('approaching');nearby.unobserve(e.target);
+  if(e.target===sections[2])markScale();
+  if(e.target===sections[3])traceWires();
+ }
+},{rootMargin:'-1px 0px'});
 for(const i of [1,2,3,4])nearby.observe(sections[i]);
 // A tap on a portrait, pointer movement, or a tilt enables 3D. Scrolling
 // past the portrait on a phone shouldn't start the model download.
@@ -227,13 +283,16 @@ function requestPortrait(){
 function point(e){
  if(paused||busy()||e.pointerType==='touch'&&tiltOn)return;
  if(e.type==='pointermove'&&e.pointerType==='touch')return;
- if((live.has(0)||live.has(4))&&!e.target.closest('button,a,dialog,header'))requestPortrait();
+ if(e.target.closest('dialog,header')){if(active)neutral();return}
+ // A first pointer event can precede the initial IntersectionObserver callback.
+ // Use the hit section here. The observer still gates loading and painting.
+ if(e.target.closest('#hello,#twin')&&!e.target.closest('button,a'))requestPortrait();
  mx=e.clientX;my=e.clientY;active=true;
  moveLayers(mx/innerWidth-.5,my/innerHeight-.5);
  wake()
 }
 function moveLayers(x,y){
- for(const [j,el] of screens.entries())if(live.has(j+2))el.style.transform='rotateY('+x*9+'deg) rotateX('+(-y*7)+'deg)';
+ for(const [j,el] of screens.entries())if(live.has(j+2))el.style.transform='rotateY('+x*4+'deg) rotateX('+(-y*3)+'deg)';
  if(live.has(5))light.style.transform='translate('+x*87+'%,34%)';
 }
 function neutral(){
@@ -243,16 +302,17 @@ function neutral(){
 }
 addEventListener('pointermove',point,{passive:true});
 addEventListener('pointerdown',point,{passive:true});
-html.addEventListener('pointerleave',()=>{active=false;wake()});
-for(const event of ['pointerup','pointercancel'])addEventListener(event,e=>{if(e.pointerType==='touch')active=false});
+html.addEventListener('pointerleave',()=>{neutral();wake()});
+for(const event of ['pointerup','pointercancel'])addEventListener(event,e=>{if(e.pointerType==='touch'&&!tiltOn)neutral()});
 
-// A short scroll only softens the jacket when a second chapter enters.
-function edge(){
- const fraction=Math.min(1,Math.max(0,scrollY/(innerHeight*.14)));
- sections[0].style.setProperty('--departure',fraction);
+let updateCrossing=null;
+function refreshCrossing(){
+ if(updateCrossing)return updateCrossing();
+ if(scrollY<=0)return;
+ updateCrossing=crossings(sections,phone,reduce);
+ removeEventListener('scroll',refreshCrossing)
 }
-addEventListener('scroll',edge,{passive:true});
-addEventListener('resize',edge);edge();
+addEventListener('scroll',refreshCrossing,{passive:true});
 
 const tilt=$('#tilt'),tiltStatus=$('#tilt-status'),sensor=window.DeviceOrientationEvent;
 tilt.hidden=!(window.isSecureContext && sensor && (navigator.maxTouchPoints||matchMedia('(pointer:coarse)').matches));
@@ -306,7 +366,7 @@ function motion(value){
  if(paused){playUntil=0;neutral();setTilt(false,tilt.hidden?'':'Resume motion to use phone tilt.')}
  else if(!tiltOn)tiltStatus.textContent='';
  tilt.disabled=paused;
- hintState();wake();
+ refreshCrossing();hintState();wake();
 }
 $('#motion').onclick=()=>{motion(!paused);if(!paused)requestPortrait()};
 reduce.onchange=()=>motion(reduce.matches);

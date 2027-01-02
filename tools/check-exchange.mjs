@@ -14,8 +14,22 @@ check('source evidence contains pinned, real line anchors',()=>{const data=JSON.
 check('desktop and compact maps keep equivalent edge identities',()=>{const html=read('exchange-universe/system-map.html');for(const e of edges)assert.equal(html.split('data-edge="'+e.id+'"').length-1,2);assert(html.includes('viewBox="0 0 312 368"'));assert(html.includes('viewBox="0 0 768 624"'))});
 check('map and guide block outbound connections and retain attribution',()=>{for(const p of ['exchange-universe/system-map.html','exchange-universe/guide.html'])assert(read(p).includes("connect-src 'none'"));assert(read('exchange-universe/guide.html').includes('MIT License'));assert(existsSync(join(root,'exchange-universe/ANATOMY-LICENSE.txt')))});
 check('guide extension stays in its controller module, not a global shim',()=>{const h=read('exchange-universe/guide.html');assert.equal((h.match(/<script type="module">/g)||[]).length,1);assert.deepEqual([...h.matchAll(/<script[^>]+src="([^"]+)"/g)].map(m=>m[1]),['../assets/portfolio-theme.js']);assert(h.includes("script-src 'self' 'unsafe-inline'"));assert(h.includes('exchange-case-selection'));assert(!h.includes('<script>\n// Portfolio-only'));assert(h.includes("event.source!==parent||event.origin!==location.origin"))});
-check('main page has concurrent compact tools and honest source-linked boundaries',()=>{const h=read('exchange-universe/index.html');assert(h.includes('id="animated-guide" data-src="guide.html?view=guide&amp;layout=compact"'));assert(!h.includes('id="animated-guide" src='));assert(h.includes('class="dual-explainers"'));assert(!h.includes('role="tab"'));assert(h.includes('show no live provider activity'));assert(h.includes('pinned source revision'))});
-check('home preview and sitemap point at the dedicated case study',()=>{assert(read('index.html').includes('Follow a currency request'));assert(read('index.html').includes('assets/exchange-atlas-20261014.png'));assert(read('sitemap.xml').includes('https://rammeshgar.github.io/exchange-universe/'))});
+check('case has both compact, local tools and source-linked boundaries',()=>{
+ const h=read('exchange-universe/index.html');
+ assert(h.includes('id="animated-guide" data-src="/exchange-universe/guide.html?view=guide&amp;layout=compact"'));
+ assert(h.includes('id="system-map" data-src="/exchange-universe/system-map.html?embed=1&amp;layout=compact"'));
+ assert(!/<iframe[^>]+\ssrc=/.test(h));
+ assert(h.includes('class="case-explainers" data-guide-protocol="exchange"'));
+ assert(!h.includes('role="tab"'));
+ assert(h.includes('make no API requests and do not display live provider traffic'));
+ assert(read('exchange-universe/system-map.html').includes(revision));
+});
+check('homepage and sitemap link to the atlas case and its full-size capture',()=>{
+ assert(read('index.html').includes('href="/exchange-universe/"'));
+ assert(read('exchange-universe/index.html').includes('class="study-image" href="/assets/exchange-atlas-202610.webp"'));
+ assert(existsSync(join(root,'assets/exchange-atlas-202610.webp')));
+ assert(read('sitemap.xml').includes('https://rammeshgar.github.io/exchange-universe/'));
+});
 function fixture(hash=''){
  const make=id=>({id,attrs:{},style:{},dataset:{},hidden:false,handlers:{},getAttribute(k){return this.attrs[k]??null},setAttribute(k,v){this.attrs[k]=String(v)},addEventListener(k,f){this.handlers[k]=f},focus(){this.focused=true},scrollIntoView(){this.scrolled=true}});
  const ids=Object.fromEntries(['map','guide','panel-map','panel-guide','system-map','animated-guide','inside'].map(id=>[id,make(id)]));

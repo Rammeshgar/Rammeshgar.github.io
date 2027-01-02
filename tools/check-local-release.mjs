@@ -24,7 +24,15 @@ for(const route of routes){const html=read(fileFor(route)),title=html.match(/<ti
  check(`${route} internal asset and navigation URLs resolve`,()=>{const matches=[...html.matchAll(/\b(?:src|href|data-src|data-preview-src)="([^"]+)"/gi)].map(m=>m[1]);const missing=matches.filter(u=>!checkUrl(u,route));assert.equal(missing.length,0,missing.join(', '));});
  check(`${route} every image has alt`,()=>{for(const m of html.matchAll(/<img\b[^>]*>/gi))assert(/\balt="[^"]*"/i.test(m[0]),m[0]);});
  check(`${route} scripts and fonts retain local architecture`,()=>{for(const m of html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"[^>]*>/gi)){if(m[0].includes('rel="canonical"'))continue;if(/(?:stylesheet|script\b|as="font")/i.test(m[0]))assert(!/^https?:\/\//i.test(m[1]),m[0]);}assert(html.includes('/assets/portfolio-analytics.js'));});
- check(`${route} professional content present`,()=>{if(route==='/'){assert(html.includes('Implementation &amp; QA Automation')&&html.includes('hero-proof')&&html.includes('Apr 2025 – Sep 2026')&&html.includes('Jul 2024 – Jul 2025'));}else{assert.equal((html.match(/class="case-summary"/g)||[]).length,1);for(const field of ['My role','Stack','Problem','Outcome'])assert(html.includes(`<dt>${field}</dt>`));}assert(html.includes('/studio-professional.css'));});
+ check(`${route} professional content present`,()=>{if(route==='/'){assert(html.includes('Implementation &amp; QA Automation')&&html.includes('hero-proof')&&html.includes('Apr 2025 – Sep 2026')&&html.includes('Jul 2024 – Jul 2025'));}else{assert.equal((html.match(/class="case-summary"/g)||[]).length,1);for(const field of ['My role','Stack','Problem','Outcome'])assert(html.includes(`<dt>${field}</dt>`));}if(route==='/'){
+    assert.match(html,/<a class="hero-proof" href="\/qa-suite\/">[\s\S]*?FRAIA/);
+    assert(html.includes('href="/atelier/river.css"')&&read('atelier/river.css').includes('.hero-proof'));
+    assert(html.includes('/atelier/exposure.css')&&html.includes('/atelier/exposure.mjs'));
+   }else{
+    assert(html.includes('/studio-professional.css'));
+    assert(html.includes('/atelier/casework.css')&&html.includes('/atelier/casework.mjs'));
+    assert.match(html,/<figure class="study-shot">[\s\S]*?<a class="study-image" href="([^"]+)".*?><img [^>]*?src="\1"[\s\S]*?<figcaption>[^<]+<\/figcaption>/);
+   }});
 }
 check('Sitemap lists exactly the eight public URLs',()=>{const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.deepEqual(new Set(urls),new Set([...routes,'/digital-twin-demo/'].map(x=>origin+x)));assert.equal(urls.length,8);});
 check('Robots allows public URLs and declares sitemap',()=>{const robot=read('robots.txt');assert(robot.includes('Allow: /'));assert(robot.includes('Sitemap: '+origin+'/sitemap.xml'));assert(!routes.some(r=>r!=='/'&&robot.includes('Disallow: '+r)));});

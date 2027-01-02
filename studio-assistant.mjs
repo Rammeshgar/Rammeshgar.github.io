@@ -6,22 +6,25 @@ const embedded = standalone + '?embed=assistant';
 const root = document.documentElement;
 const supportsDialog = typeof HTMLDialogElement === 'function' &&
   typeof HTMLDialogElement.prototype.showModal === 'function';
-const launchIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" width="21" height="21"><path d="M12 2.5 14.5 9.5 21.5 12 14.5 14.5 12 21.5 9.5 14.5 2.5 12 9.5 9.5Z" fill="currentColor"/></svg>';
+const launchIcon = '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 9v4m4-8v12m4-15v18m4-13v8m4-6v4"/></svg>';
 
 const host = document.querySelector('.header-row nav, .case-header, .site-header .header-tools');
-if (parent === window && host) {
+if (parent === window && host && !host.querySelector('[data-studio-assistant]')) {
   const launcher = document.createElement('a');
   launcher.className = 'studio-assistant-launcher';
   launcher.href = standalone;
   launcher.dataset.studioAssistant = '';
-  launcher.innerHTML = '<span class="studio-assistant-symbol">'+launchIcon+'</span><span>Ask my AI</span>';
-  launcher.setAttribute('aria-label', 'Ask Sadeq’s AI in the Budapest studio');
+  launcher.innerHTML = '<span class="studio-assistant-symbol">'+launchIcon+'</span><span>AI assistant</span>';
+  launcher.setAttribute('aria-label', 'AI assistant — ask Sadeq’s digital twin');
   if (host.matches('.case-header')) host.insertBefore(launcher, host.querySelector('[data-case-theme]'));
   else if (host.matches('.header-tools')) host.prepend(launcher);
   else host.append(launcher);
 }
 
 if (supportsDialog && parent === window) {
+  // The home page only uses these styles after the user opens a dialog.
+  const sheet = document.querySelector('[data-assistant-sheet]');
+  if (sheet) sheet.media = 'all';
   const dialog = document.createElement('dialog');
   dialog.className = 'studio-assistant-dialog';
   dialog.id = 'studio-assistant-dialog';
@@ -102,7 +105,14 @@ if (supportsDialog && parent === window) {
       say('The studio could not load here. You can open it standalone.');
     });
     frame = child;
-    child.src = embedded;
+    const topics = new Map([
+      ['/seneschal/','seneschal'], ['/exchange-universe/','exchange'],
+      ['/exchange-universe-monitor-case/','monitor'], ['/afterlight-case/','afterlight'],
+      ['/digital-twin/','twin'], ['/qa-suite/','qa']
+    ]);
+    const topic = trigger.dataset.topic === 'startup' ? 'startup' : topics.get(location.pathname);
+    directLink.href = standalone + (topic ? '?topic=' + topic : '');
+    child.src = embedded + (topic ? '&topic=' + topic : '');
     stage.prepend(child);
     readyTimer = setTimeout(()=>{
       if (frame!==child || closing) return;

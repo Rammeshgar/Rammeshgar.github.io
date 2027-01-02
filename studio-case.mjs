@@ -25,6 +25,18 @@ function setup(panel){
   const protocol=panel.dataset.guideProtocol,map=panel.querySelector('#system-map')||panel.querySelector('[data-case-map]'),guide=panel.querySelector('#animated-guide')||panel.querySelector('[data-case-guide]');if(!map||!guide)return;
   let visible=false,ready=false,pending=null,suspended=false;
   const mapHeading=panel.querySelector('#map'),guideHeading=panel.querySelector('#guide'),guidePanel=panel.querySelector('#panel-guide')||guide.closest('.case-panel');
+  // A map can include its own theme, typography and scene. Fetch it only
+  // as the reader approaches the figure or follows a direct link.
+  function loadMap(){
+    if(!map.hasAttribute('src')&&map.dataset.src)map.setAttribute('src',map.dataset.src);
+  }
+  if('IntersectionObserver' in window){
+    const mapObserver=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){loadMap();mapObserver.disconnect()}
+    },{rootMargin:'130px 0px'});
+    mapObserver.observe(map);
+    map.addEventListener('focus',loadMap,{once:true});
+  }else loadMap();
   const readSource=()=>guide.dataset.src||guide.dataset.guide;
   function loadGuide(){const src=readSource();if(src&&!guide.getAttribute('src'))guide.setAttribute('src',src);}
   function tell(){if(!guide.getAttribute('src')||!ready)return;const open=visible&&!document.hidden&&!suspended&&!assistantOpen();send(guide,{type:protocol==='exchange'?'exchange-anatomy':'portfolio-figure',theme,open});if(open&&pending){send(guide,{type:protocol==='exchange'?'exchange-case-selection':protocol==='monitor'?'monitor-guide-selection':'portfolio-guide-selection',...pending});pending=null;}}
@@ -47,8 +59,48 @@ function setup(panel){
       if(protocol==='exchange'&&m.type==='exchange-anatomy-close'){history.replaceState(null,'','#map');mapHeading?.focus({preventScroll:true});}
     }
   });
-  function hash(){if(location.hash==='#guide'){loadGuide();guideHeading?.focus({preventScroll:true});}else if(location.hash==='#map')mapHeading?.focus({preventScroll:true});}
+  function hash(){if(location.hash==='#guide'){loadGuide();guideHeading?.focus({preventScroll:true});}else if(location.hash==='#map'){loadMap();mapHeading?.focus({preventScroll:true});}}
   guide.addEventListener('load',()=>{send(guide,{type:'portfolio-theme',theme});tell();});map.addEventListener('load',()=>{send(map,{type:'portfolio-theme',theme});tellAssistantState();if(protocol==='exchange')send(map,{type:'exchange-case-map-measure'});});
   document.addEventListener('visibilitychange',tell);document.addEventListener('studio-case-theme',tell);document.addEventListener('studio-assistant-open',tellAssistantState);document.addEventListener('studio-assistant-close',tellAssistantState);window.addEventListener('pagehide',()=>{suspended=true;tell();});window.addEventListener('pageshow',()=>{suspended=false;tell();});window.addEventListener('hashchange',hash);hash();
 }
-fields.forEach(setup);
+// An empty iframe still starts a browsing context and can force a synchronous
+// layout during parsing. Reserve the final space without constructing either
+// document until the reader approaches the pair or uses its navigation.
+function prepareFigures(panel) {
+  const sources=[...panel.querySelectorAll('template[data-figure]')];
+  if (!sources.length) return setup(panel);
+  const slots=sources.map(t=>{
+    const slot=document.createElement('div');
+    slot.className='case-slot';
+    slot.id=t.content.querySelector('iframe').id;
+    slot.setAttribute('aria-hidden','true');
+    t.before(slot);
+    return slot;
+  });
+  let observer, mounted=false;
+  function mount(){
+    if (mounted) return;
+    mounted=true;
+    observer?.disconnect();
+    panel.removeEventListener('focusin',mount);
+    window.removeEventListener('hashchange',followLink);
+    for(const [i,t] of sources.entries()){
+      slots[i].replaceWith(t.content);
+      t.remove();
+    }
+    setup(panel);
+  }
+  function followLink(){
+    const anchor=document.getElementById(location.hash.slice(1));
+    if(anchor&&(panel.contains(anchor)||anchor.contains(panel)))mount();
+  }
+  if(!('IntersectionObserver' in window))return mount();
+  observer=new IntersectionObserver(entries=>{
+    if(entries.some(entry=>entry.isIntersecting))mount();
+  },{rootMargin:'390px 0px'});
+  observer.observe(panel);
+  panel.addEventListener('focusin',mount);
+  window.addEventListener('hashchange',followLink);
+  followLink();
+}
+fields.forEach(prepareFigures);

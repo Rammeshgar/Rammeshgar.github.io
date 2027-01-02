@@ -1,5 +1,6 @@
 // A changing field of strands along a single river, from the studio sky
 // to the water under the Chain Bridge. All positions are in scene space.
+import {quays} from './quays.mjs';
 const tau=Math.PI*2;
 const rand=n=>{const f=Math.sin(783.47*n+483.94)*12743.85;return f-Math.floor(f)};
 export function atmosphere(s,chapter){
@@ -8,7 +9,7 @@ export function atmosphere(s,chapter){
  element.className='air';element.ariaHidden='true';sky.append(element);
  const c=element.getContext('2d');
  let w,h,ratio,mx=.65,my=.56;
- let engraving,engravedDay;
+ let engraving,engravedDay,bank;
  const deck=x=>578-x*.055;
  const towers=[[944,.64],[1450,1]];
  const bridge=chapter===7,history=chapter===6;
@@ -98,6 +99,38 @@ export function atmosphere(s,chapter){
    c.beginPath();c.arc(px,py,.32+1.24*z**4+near*.65,0,tau);c.fill();
    if(z>.976){c.fillRect(px-3.5,py-.32,7,.64);c.fillRect(px-.32,py-3.5,.64,7)}
   }
+  if(!history&&!bridge){
+   // A tilted set of arcs picks up the stroke of the SR monogram.
+   // The centre of the instrument is behind the head, not on the face.
+   c.save();
+   const narrow=w/h<1.17;
+   const r=Math.min(w*(narrow?.62:.282),h*.51);
+   c.translate(w*(narrow?.51:w/h>1.91?.733:.738)+16*(mx-.5),h*.55+11*(my-.5));
+   c.rotate(-.74+.05*(mx-.5));
+   c.strokeStyle='rgba('+ink+',.32)';c.lineWidth=.82;
+   c.beginPath();c.ellipse(0,0,r*1.47,r*.51,0,0,tau);c.stroke();
+   c.strokeStyle='rgba('+ink+',.14)';c.lineWidth=.65;
+   c.beginPath();c.ellipse(0,0,r*1.53,r*.565,-.025,0,tau);c.stroke();
+   c.setLineDash([.7,5.5]);c.strokeStyle='rgba('+ink+',.44)';
+   c.beginPath();c.ellipse(0,0,r*1.43,r*.48,0,0,tau);c.stroke();c.setLineDash([]);
+   // Fine engraved intervals on the near end of the ellipse.
+   c.strokeStyle='rgba('+ink+',.36)';
+   for(let j=0;j<=32;j++){
+    const u=j*.017+2.94,ax=1.47*r*Math.cos(u),ay=.51*r*Math.sin(u);
+    const v=j%4?1.014:1.027;
+    c.beginPath();c.moveTo(ax,ay);c.lineTo(ax*v,ay*v);c.stroke()
+   }
+   for(let j=0;j<3;j++){
+    const u=(t*.074+[3.63,.8,4.2][j])%tau;
+    const px=1.47*r*Math.cos(u),py=.51*r*Math.sin(u);
+    const color=day?'153,66,34':'255,203,153';
+    const halo=c.createRadialGradient(px,py,0,px,py,16);
+    halo.addColorStop(0,'rgba('+color+',.55)');halo.addColorStop(1,'rgba('+color+',0)');
+    c.fillStyle=halo;c.fillRect(px-16,py-16,32,32);
+    c.fillStyle='rgba('+color+',.94)';c.beginPath();c.arc(px,py,j===1?2:3.3,0,tau);c.fill()
+   }
+   c.restore()
+  }
   const lines=history?34:22,steps=mobile?52:96;
   const flow=(u,k)=>{
    const f=k/lines,spread=history?.29:.11;
@@ -119,10 +152,13 @@ export function atmosphere(s,chapter){
     }
    }
   }else{
-   if(!engraving||day!==engravedDay){engraving=drawBridge(day);engravedDay=day}
-   const bw=mobile?w*1.67:w*1.04,bh=bw*.4;
+   if(!engraving||day!==engravedDay){engraving=drawBridge(day);bank=quays(day,rand);engravedDay=day}
+   const bw=mobile?w*1.67:Math.min(w*1.05,h*2.18),bh=bw*.4;
    const left=w-bw+(mx-.5)*13,top=(mobile?.41:.84)*h-.76*bh+(my-.5)*8;
-   c.globalAlpha=day?.89:.96;c.drawImage(engraving,left,top,bw,bh);
+   c.globalAlpha=day?.62:.79;
+   const shiftX=(mx-.5)*16,shiftY=(my-.5)*5;
+   c.drawImage(bank,left-shiftX,top-shiftY,bw,bh);
+   c.globalAlpha=day?.91:.99;c.drawImage(engraving,left,top,bw,bh);
    // Mirror narrow strips of the illuminated bridge across the Danube.
    const waterline=top+.784*bh;
    for(let j=0;j<68;j++){

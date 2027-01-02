@@ -39,7 +39,7 @@ try{
    assert.equal(actual.override,null,'Automatic choices must not be saved');
   }
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'});
-  await page.locator('#theme-toggle').click();
+  await page.locator('.bar #theme').click();
   const override=expected==='light'?'dark':'light';
   await page.waitForFunction(theme=>document.documentElement.dataset.theme===theme,override);
   assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).theme,key),override);

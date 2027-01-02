@@ -40,7 +40,8 @@ export async function bust(){
  const rest=joints.map(j=>j.quaternion.clone());
  const pose=new T.Quaternion(),e=new T.Euler(0,0,0,'YXZ');
  const eyes=new T.Vector2(),head=new T.Vector2();
- let nextBlink=3;
+ let nextBlink=3,lookTime=1.8,lookX=0,lookY=0,lastBlink=-1;
+ const gaze=new T.Vector2();
  const scene=new T.Scene();scene.add(rig);
  const base=new T.HemisphereLight(0xfff1de,0x263244,.98);scene.add(base);
  function sun(color,power,x,y,z){const l=new T.DirectionalLight(color,power);l.position.set(x,y,z);scene.add(l);return l}
@@ -57,22 +58,30 @@ export async function bust(){
   const ratio=w/h;
   const cx=phone||short?.5:.738,cy=phone?.49:twin?.5:.483;
   camera.setViewOffset(w,h,(.5-cx)*w,(.5-cy)*h,w,h);
-  const targetX=active?x:.13*Math.sin(time*.49),targetY=active?y:.09*Math.sin(time*.72);
-  eyes.x=T.MathUtils.damp(eyes.x,targetX,18,dt);eyes.y=T.MathUtils.damp(eyes.y,targetY,18,dt);
-  head.lerp(eyes,1-Math.exp(-dt*5.25));
-  if(time>nextBlink+.22)nextBlink=time+2.6+Math.random()*3.2;
-  const blink=T.MathUtils.smoothstep(time,nextBlink,nextBlink+.08)*(1-T.MathUtils.smoothstep(time,nextBlink+.09,nextBlink+.22));
-  moveEyes(eyes.x*.94,-eyes.y*.8,blink);
-  const pitch=head.y*.27-.056+.013*Math.sin(time*1.16);
+  // The eyes acquire a target before the neck turns. At rest the twin
+  // glances to the headline, then returns to the person looking at it.
+  if(time>lookTime){
+   const glance=lookX>=0;
+   lookTime=time+(glance?.72+Math.random()*.92:3.3+Math.random()*2.2);
+   lookX=glance?-.34:.19;lookY=glance?.035+Math.random()*.22:Math.random()*.095-.062
+  }
+  gaze.set(active?x:lookX+.052*Math.sin(time*.49),active?y:lookY+.04*Math.sin(time*.72));
+  if(time-lastBlink>1.55 && eyes.distanceToSquared(gaze)>.82 && nextBlink-time>.2)nextBlink=time+.026;
+  if(time>nextBlink+.23){lastBlink=time;nextBlink=time+2.65+Math.random()*3.65}
+  eyes.lerp(gaze,1-Math.exp(-dt*21));
+  head.lerp(eyes,1-Math.exp(-dt*4.65));
+  const blink=T.MathUtils.smoothstep(time,nextBlink,nextBlink+.075)*(1-T.MathUtils.smoothstep(time,nextBlink+.092,nextBlink+.23));
+  moveEyes((eyes.x-.23*head.x)*.91,-(eyes.y-.34*head.y)*.86,blink);
+  const pitch=head.y*.21-.046+.011*Math.sin(time*1.16)+.006*Math.sin(time*2.83);
   const yaw=head.x*(twin?.31:.48)+.018*Math.sin(.82*time);
-  const tilt=-.044-.076*head.x+.018*Math.sin(.89*time);
+  const tilt=-.026-.052*head.x+.012*Math.sin(.89*time);
   joints.forEach((j,k)=>{
    const f=k?.67:.33;
    j.quaternion.copy(rest[k]).multiply(pose.setFromEuler(e.set(pitch*f,yaw*f,tilt*f)));
   });
   const s=phone?Math.min(.86,ratio*.95):short?.71:twin?1.18:.85;
   rig.scale.setScalar(s);
-  rig.rotation.set(-.073,twin?-.86:phone?-.17:-.39,-.025,'YXZ');
+  rig.rotation.set(-.073,(twin?-.86:phone?-.17:-.39)+head.x*.062,-.017+.003*Math.sin(time*1.45),'YXZ');
   model.position.set(.04,-5.027+.009*Math.sin(time*1.49),0);
   dust.rotation.z=time*.011;dust.position.y=.12*Math.sin(time*.29);dust.position.x=head.x*.13;
   key.intensity=day?2.16:1.75;base.intensity=day?1.18:.9;

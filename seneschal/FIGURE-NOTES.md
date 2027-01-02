@@ -1,6 +1,10 @@
 # Seneschal: the interlocking railway
 
-## Current reader-facing structure
+## January 2027
+
+The case opens with the Night Studio capture and a short summary. The map and guide sit together under “How a task continues.” All four workflow anchors remain available. The map, guide, static diagram and case link to the Beta 31 source at `6ca632f740feb7e004a271af3ff9b278b037b8a0`. The geometry notes below document the original build.
+
+## Original reader-facing structure
 
 The portfolio now introduces the software purpose first: “How Seneschal connects tasks” and “Watch a task wait and continue.” A brief mapping before the animation explains carrier = task result, rear tokens = completed prerequisites, barrier = selected access policy, platform = review. The drawing precedes the playback/scenario controls. The old duplicate inline workflow SVG was removed; its four useful explanations and existing `#workflow` / `#seneschal-*` anchors remain below the main tools.
 

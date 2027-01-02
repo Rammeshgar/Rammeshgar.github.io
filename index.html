@@ -2,6 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1120">
 <!-- studio-release-seo:start -->
 <title>Sadeq Rezai | Implementation &amp; QA Automation</title>
 <meta name="description" content="Sadeq Rezai works on software implementation and QA automation, including browser and API validation, scheduled monitoring and R/Shiny data tools.">
@@ -73,7 +74,7 @@
       "description": "Sadeq Rezai works on software implementation and QA automation, including browser and API validation, scheduled monitoring and R/Shiny data tools.",
       "inLanguage": "en",
       "image": "https://rammeshgar.github.io/assets/social/working-studio-atelier.png",
-      "dateModified": "2026-12-06T21:33:00+01:00",
+      "dateModified": "2027-01-02T02:03:00+01:00",
       "isPartOf": {
         "@id": "https://rammeshgar.github.io/#website"
       },
@@ -125,102 +126,143 @@
 <script defer src="/assets/portfolio-analytics.js?v=20261122"></script>
 <!-- studio-release-seo:end -->
 <link rel="icon" href="/favicon.svg">
-<link rel="preload" href="/atelier/newsreader-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/studio-assistant.css">
-<link rel="stylesheet" href="/atelier/exposure.css?v=tilt2">
+<link rel="preload" as="image" href="/atelier/hello-tall.webp" media="(max-aspect-ratio:1/1),(max-width:720px),(max-height:590px)" fetchpriority="high">
+<link rel="preload" as="image" href="/atelier/hello-wide.webp" media="(aspect-ratio > 1/1) and (width > 720px) and (height > 590px)" fetchpriority="high">
+<link rel="preload" href="/atelier/newsreader-atelier-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/portfolio-theme.js" data-page-theme></script>
+<link rel="stylesheet" href="/studio-assistant.css" media="print" data-assistant-sheet>
+<link rel="stylesheet" href="/atelier/exposure.css?v=river1">
+<link rel="stylesheet" href="/atelier/river.css">
 <script type="importmap">{"imports":{"three":"/digital-twin-demo/vendor/three/build/three.module.min.js","three/addons/":"/digital-twin-demo/vendor/three/examples/jsm/"}}</script>
 <script type="module" src="/studio-assistant.mjs"></script>
-<script type="module" src="/atelier/exposure.mjs?v=tilt2"></script>
+<link rel="modulepreload" href="/atelier/danube.mjs?v=river2">
+<script type="module" src="/atelier/exposure.mjs?v=river2"></script>
 <script type="module" src="/atelier/guide.mjs?v=retry-1"></script>
 </head>
 <body>
+<a class="skip-main" href="#main">Skip to content</a>
 <header class="bar">
 <a class="brand" href="#hello" aria-label="Sadeq Rezai home"><svg width="42" height="42" viewBox="0 0 42 42" stroke="currentColor" fill="none" stroke-width="2.1" aria-hidden="true"><path d="M37 9H13C3 9 2 20 12 20h15c10 0 11-11 0-11M5 33h11c11 0 11-13 0-13M33 33l-11-13M11 38 30 4"/></svg></a>
-<nav><a href="#exchange">Work</a><a href="#experience">About</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Portfolio"><a href="#work">Work</a><a href="#experience">About</a><a href="#contact">Contact</a></nav>
 <div class="tools">
 <button id="theme" aria-label="Change lighting"></button><button id="motion" aria-label="Pause motion"></button>
 <a class="ask" data-studio-assistant href="/digital-twin-demo/"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 9v4m4-8v12m4-15v18m4-13v8m4-6v4"/></svg>AI assistant</a>
 <button id="index" aria-label="Chapter index" aria-haspopup="dialog"><svg width="23" height="19" viewBox="0 0 23 19" stroke="currentColor" stroke-width="1.6"><path d="M1 6h21M1 13h21"/></svg></button>
 </div></header>
-<main id="main">
+<main id="main" tabindex="-1">
 <section id="hello">
  <div class="sky"></div><div class="portrait visual"><picture><source media="(max-aspect-ratio:1/1), (max-width:720px), (max-height:590px)" srcset="/atelier/hello-tall.webp"><img width="1440" height="900" alt="" fetchpriority="high" src="/atelier/hello-wide.webp"></picture></div>
  <div class="copy">
- <h1>Sadeq<br>Rezai</h1>
+ <h1>Sadeq <br>Rezai</h1>
  <p class="role">Implementation &amp; QA automation</p>
- <div class="actions"><a href="#exchange">View work ↓</a><a href="#contact">Get in touch ↗</a></div>
+ <a class="hero-proof" href="/qa-suite/"><svg aria-hidden="true" viewBox="0 0 34 14" width="32" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 7h8l3-4 4 9 5-10 4 8 3-3h7"/></svg>Browser &amp; API testing at FRAIA ↗</a>
+ <div class="actions"><a href="#exchange">View work ↓</a><a href="mailto:rezaisadeq0@gmail.com?subject=CV%20request">Request CV ↗</a></div>
  </div>
- <div class="caption"><span>Budapest, HU <time></time></span><a href="#exchange">Scroll to explore ↓</a></div>
+ <div class="caption"><span>Budapest, HU <time></time></span><a href="#exchange">Explore ↓</a></div>
 </section>
 <section id="exchange">
- <div class="planet visual"></div>
- <div class="copy"><small>01 &nbsp; / &nbsp; Currency atlas</small>
- <h2>Exchange<br>Universe</h2>
- <p>Double the amount. Do the forints double too?</p>
+ <div class="planet visual" aria-hidden="true"><div class="map-note"><b>EUR</b><span></span>HUF</div></div>
+ <div class="copy"><small>01 &nbsp; / &nbsp; R + Shiny</small>
+ <h2>Exchange <br>Universe</h2>
+ <p>I built a currency atlas. Double the amount and the result should double too.</p>
  <div class="routes" role="group" aria-label="Demo currency"><button aria-pressed="true">EUR</button><button aria-pressed="false">GBP</button><button aria-pressed="false">USD</button></div>
  <div class="numbers"><span>€100</span><span id="base">40,000 Ft</span><span>€200</span><strong id="actual">80,000 Ft</strong></div>
  <output id="result">Pass · Fixed demo rate of 400 Ft per euro.</output>
- <div class="actions"><button class="fault">Add an error</button><a href="/exchange-universe/">Case study ↗</a></div></div>
+ <div class="actions"><button class="fault">Add 0.12 Ft</button><a href="/exchange-universe/">Case study ↗</a></div></div>
 </section>
 <section id="monitor">
- <div class="visual instrument">
-  <button class="screen" data-image="/assets/exchange-monitor-dashboard.webp" aria-describedby="test"><span class="sr-only">Enlarge </span>
-   <img width="1600" height="900" decoding="async" data-src="/assets/exchange-monitor-dashboard.webp" alt="Exchange Monitor showing the smoke, regression and currency conversion timelines">
-   <span class="probe"><span class="signal" aria-hidden="true"></span><span class="reading">✓ &nbsp; Conversion passed</span></span>
-  </button>
+ <div class="visual instrument meter">
+  <div class="scale">
+   <svg class="dial" viewBox="0 0 560 432" aria-hidden="true">
+    <defs>
+     <radialGradient id="glass"><stop stop-color="var(--aura)" stop-opacity=".18"/><stop offset="70%" stop-color="var(--aura)" stop-opacity=".02"/><stop offset="100%" stop-color="var(--aura)" stop-opacity=".14"/></radialGradient>
+     
+    </defs>
+    <g fill="none" stroke="currentColor">
+     <circle cx="280" cy="271" r="248" opacity=".19" stroke-dasharray="1 5"/>
+     <path d="M65.23 395A248 248 0 1 1 494.77 395" opacity=".35"/>
+     <path d="M63.34 232.797A220 220 0 1 1 470.53 381" stroke="var(--hot)" stroke-width="3" opacity=".66"/>
+     <path d="M89.47 381 A220 220 0 0 1 63.34 232.797" stroke="var(--ok)" stroke-width="4" stroke-linecap="round"/>
+     <path d="M115.46 366A190 190 0 1 1 444.54 366L280 310Z" stroke="none" fill="url(#glass)"/>
+     <g id="divisions"></g>
+     <path d="M280 49V16" transform="rotate(-80 280 271)" stroke="var(--ok)" stroke-width="2"/>
+     <g class="needle" transform="rotate(-120 280 271)"><path d="M280 20V78" stroke="var(--readout)" stroke-width="2"/><circle cx="280" cy="51" r="7" stroke-width="3" fill="var(--readout)" stroke="var(--base)"/></g>
+    </g>
+   </svg>
+   <div class="meter-face" aria-hidden="true">
+    <span class="meter-title">Deviation · Ft</span><strong id="delta">0.00</strong>
+    <span id="verdict">Pass</span>
+   </div>
+   <div class="calibrate">
+    <label class="sr-only" for="offset">Add a conversion error in hundredths of a forint</label>
+    <input id="offset" type="range" min="0" max="12" value="0" step="1" aria-valuetext="0.00 Ft">
+    <div aria-hidden="true"><span>0.00</span><span>0.12 Ft</span></div>
+   </div>
+  </div>
  </div>
- <div class="copy"><small>02 &nbsp; / &nbsp; Playwright</small><h2>Exchange<br>Monitor</h2>
- <p>The browser test checks the result to within 0.02 Ft. Try a rounding error.</p>
- <output id="test">Demo passed · 80,000 Ft as expected.</output>
- <div class="actions"><button class="fault">Add an error</button><a href="/exchange-universe-monitor-case/">Case study ↗</a></div>
+ <div class="copy"><small>02 &nbsp; / &nbsp; Playwright</small><h2>Exchange <br>Monitor</h2>
+ <p>I test the converter in a browser. Move the slider to see how much rounding I allow.</p>
+ <output id="test" for="offset">Demo passed · 80,000 Ft as expected.</output>
+ <div class="actions"><a href="/exchange-universe-monitor-case/">Case study ↗</a><button class="screen" data-image="/assets/exchange-monitor-dashboard.webp" aria-label="Enlarge Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3M9 14l6-6m-5 0h5v5"/></svg>Dashboard</button></div>
  <a class="detail" href="https://rammeshgar.github.io/exchange-universe-monitor/">Live monitoring history ↗</a></div>
 </section>
 <section id="seneschal">
- <div class="visual instrument">
- <button class="screen" data-image="/assets/active-seneschal.png"><span class="sr-only">Enlarge </span>
- <img width="1860" height="1232" decoding="async" data-src="/assets/active-seneschal.png" alt="Seneschal agent board with planned, active and completed tasks">
- <span class="flow"><span>01 &nbsp; Build</span><span>02 &nbsp; Machine</span><span>03 &nbsp; Test</span></span>
- </button></div>
- <div class="copy"><small>03 &nbsp; / &nbsp; AI agent workflows</small><h2>Seneschal</h2>
- <p>Give the testing agent a build and a machine. It waits until both are ready.</p>
- <div class="locks"><button aria-pressed="false">Build ready</button><button aria-pressed="false">Machine ready</button></div>
+ <div class="visual instrument circuit">
+  <div class="network">
+   <svg class="wires" viewBox="0 0 640 440" fill="none" aria-hidden="true">
+     <g id="filaments"></g>
+     <path data-line="0" d="M104 108 C318 108 261 220 449 220"/>
+     <path data-line="1" d="M104 332 C318 332 261 220 449 220"/>
+     <g class="test-orbit" transform="translate(480 220)"><circle r="150" stroke-dasharray="1 6"/><circle r="132"/><circle r="112" stroke-dasharray="56 11 2 11"/></g>
+   </svg>
+   <div class="locks" role="group" aria-label="Demo prerequisites">
+    <button aria-pressed="false" aria-label="Build ready"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3 33 11v15l-15 8L3 26V11zM3 11l15 8 15-8M18 19v15M11 7l15 8v6"/></svg>Build</button>
+    <button aria-pressed="false" aria-label="Machine ready"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2.5" y="5" width="31" height="22" rx="3"/><path d="M18 27v5M10 32h16M9 12l5 4-5 4M18 20h8"/></svg>Machine</button>
+   </div>
+   <div class="agent" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M18 3 31 8v10c0 6-5 11-13 15C10 29 5 24 5 18V8Z"/><path d="m11 17 5 5 9-10"/></svg><span>Test agent</span><b>Blocked</b></div>
+  </div>
+ </div>
+ <div class="copy"><small>03 &nbsp; / &nbsp; AI workflows · Beta 31</small><h2>Seneschal</h2>
+ <p>I built a workspace for AI agents. Try giving the test agent a build and a machine, in either order.</p>
  <output id="gate">Waiting for both.</output>
- <div class="actions"><a href="/seneschal/">Case study ↗</a><button id="reset">Reset</button></div></div>
+ <div class="actions"><a href="/seneschal/">Case study ↗</a><button class="screen" data-image="/assets/active-seneschal.png" aria-label="Enlarge Agent board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3M9 14l6-6m-5 0h5v5"/></svg>Agent board</button></div>
+ <button class="detail" id="reset" disabled>Reset demo</button></div>
 </section>
 <section id="twin">
  <div class="portrait visual"></div>
- <div class="copy"><small>04 &nbsp; / &nbsp; Conversational 3D</small><h2>Digital<br>Twin</h2>
- <p>Ask my twin about the startup bug I found on a clean Windows install.</p>
- <div class="actions"><a data-studio-assistant href="/digital-twin-demo/">Ask my twin ↗</a><a href="/digital-twin/">Case study ↗</a></div>
+ <div class="copy"><small>04 &nbsp; / &nbsp; Conversational 3D</small><h2>Digital <br>Twin</h2>
+ <p>Seneschal worked on my PC. On a clean Windows install, the engine wouldn’t start.</p>
+ <div class="actions"><a data-studio-assistant data-topic="startup" href="/digital-twin-demo/?topic=startup">Ask about the fix ↗</a><a href="/digital-twin/">Case study ↗</a></div>
  <a class="detail" href="#afterlight">Explore Afterlight ↓</a></div>
 </section>
 <section id="afterlight">
  <div class="canal visual"><canvas width="960" height="540" aria-hidden="true"></canvas><div></div></div>
- <div class="copy"><small>05 &nbsp; / &nbsp; Windows wallpapers</small><h2>Afterlight</h2><p>Send a train across the bridge or tap the water to make ripples.</p>
- <div class="effects"><button data-effect="train">Run train</button><button data-effect="lantern">Lanterns</button><button data-effect="rain" aria-pressed="false">Rain</button></div>
+ <div class="copy"><small>05 &nbsp; / &nbsp; Windows wallpapers</small><h2>Afterlight</h2><p>Tap the canal for ripples, the glasshouse for light, or send a train across the bridge.</p>
+ <div class="effects"><button data-effect="train">Run train</button><button data-effect="lantern">Lanterns</button><button data-effect="rain" aria-pressed="false">Rain</button><button data-effect="light" aria-pressed="true">Lights</button><button data-effect="water" class="keyboard-water">Ripples</button></div>
  <div class="actions"><button id="scene">Observatory ⇄</button><a href="/afterlight-case/">Case study ↗</a></div></div>
 </section>
 <section id="experience">
  <div class="copy"><small>06 &nbsp; / &nbsp; Budapest, Hungary</small><h2>Experience</h2></div>
- <div class="history"><article><time>Apr 2025 – Sep 2026</time><h3>FRAIA</h3><p>I configured client workflows, tested browser and API behaviour, and built a mobile prototype.</p></article>
+ <div class="history"><article><time>Apr 2025 – Sep 2026</time><h3>FRAIA</h3><p>I configured client workflows, tested browser and API behaviour, and built a mobile prototype.</p><a class="detail" href="/qa-suite/">View the QA archive ↗</a></article>
  <article><time>Jul 2024 – Jul 2025</time><h3>Peroptyx</h3><p>I reviewed map data and checked whether search results matched the location.</p></article>
  <a class="detail" href="#about">More about me ↗</a></div>
 </section>
 <section id="contact">
  <div class="sky"></div>
- <div class="copy"><small>07 &nbsp; / &nbsp; Contact</small><h2>Let’s talk.</h2><p>I’m looking for work in implementation and QA automation.</p>
+ <div class="copy"><small>07 &nbsp; / &nbsp; Contact</small><h2>Let’s talk.</h2><p>I’m based in Budapest and open to implementation and QA automation roles.</p>
  <div class="actions"><a href="mailto:rezaisadeq0@gmail.com">Email me ↗</a><a href="https://www.linkedin.com/in/sadeqrezai/">LinkedIn ↗</a></div>
  <a class="detail" href="mailto:rezaisadeq0@gmail.com?subject=CV%20request">Request CV ↗</a></div>
  <div class="caption"><a href="#work">All projects ↗</a><a href="#hello">Back to top ↑</a></div>
 </section>
 </main>
+<noscript><div class="static-links"><a href="/qa-suite/">QA archive</a> · <a href="/digital-twin-demo/">Digital Twin</a> · <a href="https://github.com/Rammeshgar">GitHub</a></div></noscript>
 <dialog id="contents" aria-label="Chapter index"><button class="close" aria-label="Close index">×</button><nav></nav><button hidden id="tilt" type="button" aria-pressed="false" aria-describedby="tilt-status">Phone tilt</button><div id="tilt-status" role="status"></div></dialog>
-<dialog id="capture" aria-label="Project screenshot"><button class="close" aria-label="Close screenshot">×</button><img alt=""></dialog>
-<dialog class="folio-panel" id="work" aria-labelledby="gallery-title"><div><button class="close" aria-label="Close projects">×</button><h2 id="gallery-title">All projects</h2><div class="folio-grid"><a href="/exchange-universe/"><img width="1200" height="630" loading="lazy" src="/assets/social/exchange-universe-atelier.png" alt="Exchange Universe case study"></a>
-<a href="/exchange-universe-monitor-case/"><img width="1200" height="630" loading="lazy" src="/assets/social/exchange-universe-monitor-case-atelier.png" alt="Exchange Monitor case study"></a>
-<a href="/seneschal/"><img width="1200" height="630" loading="lazy" src="/assets/social/seneschal-atelier.png" alt="Seneschal case study"></a>
-<a href="/digital-twin/"><img width="1200" height="630" loading="lazy" src="/assets/social/digital-twin-atelier.png" alt="Digital Twin case study"></a>
-<a href="/afterlight-case/"><img width="1200" height="630" loading="lazy" src="/assets/social/afterlight-case-atelier.png" alt="Afterlight case study"></a>
-<a href="/qa-suite/"><img width="1200" height="630" loading="lazy" src="/assets/social/qa-suite-atelier.png" alt="QA archive case study"></a></div></div></dialog>
+<dialog id="capture" aria-labelledby="image-caption"><button class="close" aria-label="Close screenshot">×</button><img alt=""><p id="image-caption"></p></dialog>
+<dialog class="folio-panel" id="work" aria-labelledby="gallery-title"><div><button class="close" aria-label="Close projects">×</button><h2 id="gallery-title">All projects</h2><div class="folio-grid"><a href="/exchange-universe/"><span class="entry-text"><strong>Exchange Universe</strong><span>Compare currencies on a map.</span></span><img width="480" height="300" decoding="async" loading="lazy" src="/atelier/studies/exchange-universe-480.webp" alt=""><span aria-hidden="true">↗</span></a>
+<a href="/exchange-universe-monitor-case/"><span class="entry-text"><strong>Exchange Monitor</strong><span>Catch a rounding error.</span></span><img width="480" height="300" decoding="async" loading="lazy" src="/atelier/studies/exchange-universe-monitor-case-480.webp" alt=""><span aria-hidden="true">↗</span></a>
+<a href="/seneschal/"><span class="entry-text"><strong>Seneschal</strong><span>See which agent can start.</span></span><img width="480" height="300" decoding="async" loading="lazy" src="/atelier/studies/seneschal-480.webp" alt=""><span aria-hidden="true">↗</span></a>
+<a href="/digital-twin/"><span class="entry-text"><strong>Digital Twin</strong><span>Follow a spoken reply.</span></span><img width="480" height="300" decoding="async" loading="lazy" src="/atelier/studies/digital-twin-480.webp" alt=""><span aria-hidden="true">↗</span></a>
+<a href="/afterlight-case/"><span class="entry-text"><strong>Afterlight</strong><span>Change the light in a scene.</span></span><img width="480" height="300" decoding="async" loading="lazy" src="/atelier/studies/afterlight-case-480.webp" alt=""><span aria-hidden="true">↗</span></a>
+<a href="/qa-suite/"><span class="entry-text"><strong>Peoples Clinic</strong><span>Review the archived QA work.</span></span><img width="480" height="300" decoding="async" loading="lazy" src="/atelier/studies/qa-suite-480.webp" alt=""><span aria-hidden="true">↗</span></a></div></div></dialog>
 <dialog class="folio-panel" id="about" aria-labelledby="bio-title"><div><button class="close" aria-label="Close biography">×</button><h2 id="bio-title">How I work</h2><p>I started out checking map data. At FRAIA I moved into software testing and configuration, from client websites to AI-assisted courses.</p><p>R is the language I’ve used most directly. I use Shiny for data tools, Playwright for browser tests and GitHub Actions to run checks on a schedule.</p><p>AI helps me write code. I decide how the pieces should work together and test the result. Seneschal ran on my own PC, but its engine failed to start on a clean Windows install. I reproduced the bug there and used the same machine to verify the fix.</p><a href="/qa-suite/">Earlier QA work ↗</a> · <a href="https://github.com/Rammeshgar">GitHub ↗</a></div></dialog></body></html>

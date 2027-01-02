@@ -5,6 +5,11 @@ import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 const root=join(dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>readFileSync(join(root,p),'utf8');
+// The native-film checks remain reproducible against that layout. The current
+// portfolio ships the assistant from its own repository at /digital-twin-demo/.
+if (!read('index.html').includes('class="portfolio-intro')) {
+ await import('./check-atelier.mjs');
+} else {
 const home=read('index.html'),module=read('production.mjs'),casePage=read('exchange-universe/index.html');
 const qa=read('qa-suite/index.html'),seneschal=read('seneschal/index.html'),twin=read('digital-twin-demo/index.html'),css=read('production.css');
 let total=0;const check=(name,test)=>{test();total++;console.log('PASS:',name)};
@@ -186,3 +191,4 @@ check('all four sharing cards have unique aligned metadata and real, correctly s
  const icon=readFileSync(join(root,'assets/brand-mark.png'));assert.equal(icon.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
 });
 console.log(total+' focused portfolio checks passed. Rendering and end-to-end services require separate browser checks.');
+}

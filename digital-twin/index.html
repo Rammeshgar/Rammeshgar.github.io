@@ -2,13 +2,23 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1120">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self'; style-src-attr 'none'; font-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms; media-src 'self' blob: data:; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="preload" as="image" imagesrcset="/atelier/studies/digital-twin-480.webp 480w, /atelier/studies/digital-twin-720.webp 720w, /atelier/studies/digital-twin-880.webp 880w, /assets/atelier-portrait.webp 1600w" imagesizes="(max-width: 860px) 88vw, (max-width: 1100px) 44vw, (min-width: 1750px) 850px, 47vw" fetchpriority="high">
+<link rel="preload" href="/atelier/newsreader-atelier-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/portfolio-theme.js?v=local-clock-1" data-page-theme></script>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/studio-case.css">
+<link rel="stylesheet" href="/studio-v3-studies.css">
+<script type="module" src="/studio-case.mjs?v=local-clock-1"></script>
 <!-- studio-release-seo:start -->
 <title>Digital Twin | Portfolio Assistant | Sadeq Rezai</title>
 <meta name="description" content="A browser-based Digital Twin experiment combining text questions, optional voice, animated 3D character movement and text fallback.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://rammeshgar.github.io/digital-twin/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self'; style-src-attr 'none'; font-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms; media-src 'self' blob: data:; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Sadeq Rezai — The Atelier">
 <meta property="og:locale" content="en_US">
@@ -41,7 +51,7 @@
       "isPartOf": {
         "@id": "https://rammeshgar.github.io/#website"
       },
-      "dateModified": "2026-12-06T06:30:00+01:00",
+      "dateModified": "2027-01-02T02:03:00+01:00",
       "mainEntity": {
         "@id": "https://rammeshgar.github.io/digital-twin/#case-study"
       }
@@ -55,7 +65,7 @@
       "image": [
         "https://rammeshgar.github.io/assets/social/digital-twin-atelier.png"
       ],
-      "dateModified": "2026-12-06T06:30:00+01:00",
+      "dateModified": "2027-01-02T02:03:00+01:00",
       "mainEntityOfPage": {
         "@id": "https://rammeshgar.github.io/digital-twin/#webpage"
       },
@@ -87,32 +97,43 @@
 </script>
 <script defer src="/assets/portfolio-analytics.js?v=20261122"></script>
 <!-- studio-release-seo:end -->
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/studio-case.css"><link rel="stylesheet" href="/studio-v3-studies.css"><script type="module" src="/studio-case.mjs?v=local-clock-1"></script>
 <link rel="stylesheet" href="/studio-assistant.css"><script type="module" src="/studio-assistant.mjs"></script>
   <link rel="stylesheet" href="/studio-professional.css">
+  <link rel="stylesheet" href="/atelier/casework.css">
+  <script type="module" src="/atelier/casework.mjs"></script>
+  <script type="module" src="/atelier/guide.mjs?v=gallery-1"></script>
 </head>
-<body class="case-studio">
+<body class="case-studio" data-study-page="digital-twin">
   <a class="skip" href="#main">Skip to case study</a>
-  <header class="case-top"><div class="case-shell case-header"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="39" height="39"><span>Sadeq Rezai<small>The Atelier</small></span></a><nav class="case-nav" aria-label="Project navigation"><a href="/#work">Selected work</a><a href="#inside">System</a><a href="#design">Interaction</a><a href="#limits">Limits</a></nav><button type="button" data-case-theme aria-label="Switch color theme">Night</button></div></header>
+  <header class="case-top"><div class="case-shell case-header"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="39" height="39"><span>Sadeq Rezai<small>The Atelier</small></span></a><nav class="case-nav" aria-label="Project navigation"><a href="/#work">Selected work</a><a href="#inside">System</a><a href="#design">Interaction</a><a href="#limits">Limits</a></nav><a class="studio-assistant-launcher" data-studio-assistant href="/digital-twin-demo/?topic=twin" aria-label="AI assistant — ask Sadeq’s digital twin"><span class="studio-assistant-symbol"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 9v4m4-8v12m4-15v18m4-13v8m4-6v4"/></svg></span><span>AI assistant</span></a>
+      <button type="button" data-case-theme aria-label="Switch color theme">Night</button></div></header>
   <main id="main">
-    <section class="case-shell case-intro" aria-labelledby="project-title">
-      <p class="case-kicker"><span>◇ Studio Lab / Independent experiment</span><span>Three.js · Voice · AI context</span></p>
-      <div class="case-hero-grid"><div><h1 id="project-title">Digital Twin.<br><em>A portfolio you can ask.</em></h1><p class="case-lead">I built a browser character that answers questions about my work, with text, speech and movement connected to the same conversation.</p><div class="case-actions"><a class="case-button primary" data-studio-assistant href="/digital-twin-demo/">Try the assistant <span aria-hidden="true">↗</span></a><a class="case-link" href="#inside">Explore the system</a><a class="case-link" href="https://github.com/Rammeshgar/digital-twin-demo" target="_blank" rel="noopener noreferrer">Source code</a></div></div><aside class="case-note"><p class="case-kicker">A design constraint</p><p>The answer should remain readable if the microphone, speech or 3D character is unavailable.</p></aside></div>
-
+    <section aria-labelledby="project-title" class="study-intro" data-study="digital-twin">
+      <div class="study-lead">
+        <p class="study-kicker"><span>04</span> Conversational 3D</p>
+        <h1 id="project-title">Digital Twin</h1>
+        <p class="study-description">Ask about the currency converter and the character can show you the test on the desk. I connected the conversation, speech and animation in the browser.</p>
+        <div class="study-actions"><a data-studio-assistant href="/digital-twin-demo/">Try the assistant <span aria-hidden="true">↗</span></a><a href="#inside">System ↓</a><a href="https://github.com/Rammeshgar/digital-twin-demo" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
+      </div>
+      <figure class="study-shot">
+        <a class="study-image" href="/assets/atelier-portrait.webp" aria-label="Enlarge Digital Twin capture"><img src="/assets/atelier-portrait.webp" srcset="/atelier/studies/digital-twin-480.webp 480w, /atelier/studies/digital-twin-720.webp 720w, /atelier/studies/digital-twin-880.webp 880w, /assets/atelier-portrait.webp 1600w" sizes="(max-width: 860px) 88vw, (max-width: 1100px) 44vw, (min-width: 1750px) 850px, 47vw" alt="Sadeq’s digital twin by the window overlooking Budapest" width="1600" height="904" fetchpriority="high" decoding="async">
+          <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M10 6V14M6 10H14"/></svg></span>
+        </a>
+        <figcaption>The Atelier · Portrait view · 27 December 2026</figcaption>
+      </figure>
       <dl class="case-summary" aria-label="Project at a glance">
         <div><dt>My role</dt><dd>Experience design, context and animation integration</dd></div>
         <div><dt>Stack</dt><dd>Three.js · JavaScript · Serverless functions</dd></div>
-        <div><dt>Problem</dt><dd>A static portfolio could not answer follow-up questions about the work.</dd></div>
-        <div><dt>Outcome</dt><dd>An on-request assistant with text, optional voice and a fully articulated 3D character.</dd></div>
+        <div><dt>Problem</dt><dd>A project page alone couldn’t answer a visitor’s follow-up questions.</dd></div>
+        <div><dt>Outcome</dt><dd>Visitors can type, speak or replay a reply. The chat also works without 3D.</dd></div>
       </dl>
-      <figure class="case-plate studio-twin-plate"><div class="plate-meta"><span>INTERACTIVE 3D DIGITAL TWIN</span><span>Live studio / 03</span></div><div class="studio-twin-plate-body"><img class="case-media" src="/assets/atelier-portrait.webp" alt="Sadeq’s digital twin by the window overlooking Budapest" width="1600" height="904" fetchpriority="high" decoding="async"><div class="studio-twin-plate-copy"><p class="case-kicker">The conversation</p><h2>Ask in text.<br><em>Or use your voice.</em></h2><p>Open the same interactive studio directly from this page, without starting the character or microphone until requested.</p></div></div><figcaption>The Atelier, portrait view · 27 December 2026. Open the assistant to explore the room.</figcaption></figure>
     </section>
 
     <section class="case-shell case-chapter" id="inside" aria-labelledby="inside-heading">
       <header class="case-section-head"><div><p class="case-kicker">01 / Inside the system</p><h2 id="inside-heading">From a question <em>to a reply.</em></h2></div><p>There are several ways to ask, one controlled context for the reply, and different ways to present it. The map and moving theatre illustrate those paths.</p></header>
       <div class="case-explainers" data-guide-protocol="portfolio">
-        <section class="case-panel" id="panel-map" aria-labelledby="map"><div class="case-toolhead"><h3 id="map" tabindex="-1">System map</h3><a class="case-link" href="/digital-twin/system-map.html" target="_blank" rel="noopener">Full-size map</a></div><p>Select a box to understand its part. Open its matching animation to see the behaviour.</p><iframe id="system-map" src="/digital-twin/system-map.html?layout=compact" title="Digital Twin architecture with input alternatives, professional context, reply, speech and character fallbacks" loading="lazy" referrerpolicy="no-referrer"></iframe></section>
-        <section class="case-panel" id="panel-guide" aria-labelledby="guide"><div class="case-toolhead"><h3 id="guide" tabindex="-1">Animated reply theatre</h3><a class="case-link" href="/digital-twin/guide.html?view=guide" target="_blank" rel="noopener">Full-size guide</a></div><p>The card represents a question, its stop is the work profile, the puppet is the optional 3D layer and the tray is the readable reply. The guide loops until you pause.</p><iframe id="animated-guide" data-src="/digital-twin/guide.html?view=guide&amp;layout=compact" title="Interactive miniature reply theatre illustrating typed input, simulated speech, performance and fallback states" referrerpolicy="no-referrer"></iframe><noscript><p><a href="/digital-twin/guide.html?view=guide">Open the full guide</a></p></noscript></section>
+        <section class="case-panel" id="panel-map" aria-labelledby="map"><div class="case-toolhead"><h3 id="map" tabindex="-1">System map</h3><a class="case-link" href="/digital-twin/system-map.html" target="_blank" rel="noopener">Full-size map</a></div><p>Select a box to understand its part. Open its matching animation to see the behaviour.</p><template data-figure><iframe id="system-map" data-src="/digital-twin/system-map.html?layout=compact" title="Digital Twin architecture with input alternatives, professional context, reply, speech and character fallbacks" loading="lazy" referrerpolicy="no-referrer"></iframe></template></section>
+        <section class="case-panel" id="panel-guide" aria-labelledby="guide"><div class="case-toolhead"><h3 id="guide" tabindex="-1">Animated reply theatre</h3><a class="case-link" href="/digital-twin/guide.html?view=guide" target="_blank" rel="noopener">Full-size guide</a></div><p>The card represents a question, its stop is the work profile, the puppet is the optional 3D layer and the tray is the readable reply. The guide loops until you pause.</p><template data-figure><iframe id="animated-guide" data-src="/digital-twin/guide.html?view=guide&amp;layout=compact" title="Interactive miniature reply theatre illustrating typed input, simulated speech, performance and fallback states" referrerpolicy="no-referrer"></iframe></template><noscript><p><a href="/digital-twin/guide.html?view=guide">Open the full guide</a></p></noscript></section>
       </div>
       <p class="case-note">The original map and guide are local teaching views; they use neither your microphone nor the live provider.</p>
     </section>
@@ -120,13 +141,13 @@
     <section class="case-shell case-chapter" id="design" aria-labelledby="design-heading">
       <header class="case-section-head"><div><p class="case-kicker">02 / Interaction design</p><h2 id="design-heading">Keep the conversation <em>in motion.</em></h2></div><p>Speaking, listening and thinking are states of one character. Their transitions should look connected, even when the answer arrives at a different speed from the animation.</p></header>
       <div class="case-grid"><article class="case-card"><h3>Blend gestures</h3><p>Authored body animation now works with a separate layer for all 30 finger joints. Relaxed, open, pointing and rounded poses blend with the wrist and arm motion. I refined the hand geometry without replacing the original character asset.</p></article><article class="case-card"><h3>Coordinate speech</h3><p>Audio energy and transcript timing help drive mouth targets and body movement, with readiness checks before speech starts. The result is approximate visual synchronisation.</p></article><article class="case-card"><h3>Control the context</h3><p>The assistant uses a maintained professional source, and server-side functions handle chat and transcription. It is designed to explain my work without pretending to know my private life.</p></article><article class="case-card"><h3>Preserve text</h3><p>The viewer is requested before the 3D model loads. If optional rendering, voice or microphone features fail, typed chat remains the alternative wherever the responding service is available.</p></article></div>
-      <figure class="case-plate studio-twin-plate"><div class="plate-meta"><span>STUDIO ENVIRONMENT</span><span>Wide camera / 03</span></div><div class="studio-twin-plate-body"><img class="case-media" src="/assets/atelier-wide.webp" alt="Full-body view of the digital character inside the enclosed architectural studio" width="1600" height="904" loading="lazy" decoding="async"><div class="studio-twin-plate-copy"><p class="case-kicker">Space and movement</p><h2>A room, <em>not a backdrop.</em></h2><p>The studio is built from 3D geometry on every side. Switch to the wide camera to see the character and room together, or orbit around the portrait. Repeated details are instanced and the static architecture is grouped by material.</p><div class="case-actions"><a class="case-link" data-studio-assistant href="/digital-twin-demo/">Explore the live studio</a></div></div></div><figcaption>The Atelier, wide view · 27 December 2026. Tap the desk, notebook or keyboard to explore.</figcaption></figure>
+      <figure class="case-plate studio-twin-plate"><div class="plate-meta"><span>STUDIO ENVIRONMENT</span><span>Wide camera / 03</span></div><div class="studio-twin-plate-body"><img class="case-media" data-near="/assets/atelier-wide.webp" alt="Full-body view of the digital character inside the enclosed architectural studio" width="1600" height="904" decoding="async"><noscript><img class="case-media" src="/assets/atelier-wide.webp" alt="Full-body view of the character in the studio"></noscript><div class="studio-twin-plate-copy"><p class="case-kicker">Space and movement</p><h2>A room, <em>not a backdrop.</em></h2><p>The studio is built from 3D geometry on every side. Switch to the wide camera to see the character and room together, or orbit around the portrait. Repeated details are instanced and the static architecture is grouped by material.</p><div class="case-actions"><a class="case-link" data-studio-assistant href="/digital-twin-demo/">Explore the live studio</a></div></div></div><figcaption>The Atelier, wide view · 27 December 2026. Tap the desk, notebook or keyboard to explore.</figcaption></figure>
       <div class="case-actions"><a class="case-link" href="https://github.com/Rammeshgar/digital-twin-demo/blob/9497614896d092fc66f1a341c6ccd87df703161d/ASSET_NOTES.md" target="_blank" rel="noopener noreferrer">Inspect asset provenance</a><a class="case-link" href="https://github.com/Rammeshgar/digital-twin-demo/tree/9497614896d092fc66f1a341c6ccd87df703161d" target="_blank" rel="noopener noreferrer">Inspect V3 implementation</a><a class="case-link" href="https://github.com/Rammeshgar/mascot-backend/blob/main/netlify/functions/chat.js" target="_blank" rel="noopener noreferrer">Inspect current service source</a></div>
     </section>
 
     <section class="case-shell case-chapter" id="limits" aria-labelledby="limits-heading">
-      <header class="case-section-head"><div><p class="case-kicker">03 / Boundaries</p><h2 id="limits-heading">Where the experiment <em>ends.</em></h2></div><p>The actual application is optional. You can understand the design and its limits without opening it or granting microphone permission.</p></header>
-      <div class="case-grid"><article class="case-card"><h3>Reply quality</h3><p>The character is a software interface. AI answers can be wrong, and the replies are not me personally speaking. The context limits the subject; it cannot guarantee an accurate answer.</p></article><article class="case-card"><h3>Speech and assets</h3><p>Support varies by browser and permissions. The real demo may process a voice question remotely. Code and integration are documented separately from adapted animation resources and identity artwork; the source-code license does not grant reuse of the character likeness.</p></article></div>
+      <header class="case-section-head"><div><p class="case-kicker">03 / Boundaries</p><h2 id="limits-heading">What happens if <em>something fails?</em></h2></div><p>If the requested speech or 3D character is unavailable, you can still type and read replies. If the online service times out, a saved portfolio note is labelled separately.</p></header>
+      <div class="case-grid"><article class="case-card"><h3>Reply quality</h3><p>The twin answers from a professional profile and can get things wrong. Its project links let you check the work yourself.</p></article><article class="case-card"><h3>Speech and assets</h3><p>Voice input needs microphone access and may use remote transcription. The code licence covers the integration. The character artwork and animation assets have separate terms.</p></article></div>
       <p class="case-note">The teaching map illustrates the reply architecture reviewed at frontend revision <code>cc7771f</code>. Version 3 (<code>9497614</code>) extends the character performance and studio without changing that reply path. Provider configuration can change; this is not a continuously updated dependency graph.</p>
       <div class="case-actions"><a class="case-button" data-studio-assistant href="/digital-twin-demo/">Ask Sadeq’s AI</a><a class="case-link" href="/#work">All projects</a></div>
     </section>

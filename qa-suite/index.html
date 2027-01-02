@@ -2,13 +2,23 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1120">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self'; style-src-attr 'none'; font-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms; media-src 'self' blob: data:; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="preload" as="image" imagesrcset="/atelier/studies/qa-suite-480.webp 480w, /atelier/studies/qa-suite-720.webp 720w, /atelier/studies/qa-suite-880.webp 880w, /assets/monitoring.webp 1907w" imagesizes="(max-width: 860px) 88vw, (max-width: 1100px) 44vw, (min-width: 1750px) 850px, 47vw" fetchpriority="high">
+<link rel="preload" href="/atelier/newsreader-atelier-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/portfolio-theme.js?v=local-clock-1" data-page-theme></script>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/studio-case.css">
+<link rel="stylesheet" href="/studio-v3-studies.css">
+<script type="module" src="/studio-case.mjs?v=local-clock-1"></script>
 <!-- studio-release-seo:start -->
 <title>Peoples Clinic QA Suite (Archive) | Sadeq Rezai</title>
 <meta name="description" content="Historical FRAIA work on selected browser and API checks, scheduled execution, screenshots and evidence. This is an archive, not a current service.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://rammeshgar.github.io/qa-suite/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self'; style-src-attr 'none'; font-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms; media-src 'self' blob: data:; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Sadeq Rezai — The Atelier">
 <meta property="og:locale" content="en_US">
@@ -41,7 +51,7 @@
       "isPartOf": {
         "@id": "https://rammeshgar.github.io/#website"
       },
-      "dateModified": "2026-12-06T06:30:00+01:00",
+      "dateModified": "2027-01-02T02:03:00+01:00",
       "mainEntity": {
         "@id": "https://rammeshgar.github.io/qa-suite/#case-study"
       }
@@ -55,7 +65,7 @@
       "image": [
         "https://rammeshgar.github.io/assets/social/qa-suite-atelier.png"
       ],
-      "dateModified": "2026-12-06T06:30:00+01:00",
+      "dateModified": "2027-01-02T02:03:00+01:00",
       "mainEntityOfPage": {
         "@id": "https://rammeshgar.github.io/qa-suite/#webpage"
       },
@@ -87,30 +97,43 @@
 </script>
 <script defer src="/assets/portfolio-analytics.js?v=20261122"></script>
 <!-- studio-release-seo:end -->
-<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/studio-case.css"><link rel="stylesheet" href="/studio-v3-studies.css"><script type="module" src="/studio-case.mjs?v=local-clock-1"></script>
   <link rel="stylesheet" href="/studio-professional.css">
+<link rel="stylesheet" href="/studio-assistant.css">
+  <script type="module" src="/studio-assistant.mjs"></script>
+  <link rel="stylesheet" href="/atelier/casework.css">
+  <script type="module" src="/atelier/casework.mjs"></script>
+  <script type="module" src="/atelier/guide.mjs?v=gallery-1"></script>
 </head>
-<body class="case-studio">
+<body class="case-studio" data-study-page="qa-suite">
   <a class="skip" href="#main">Skip to case study</a>
-  <header class="case-top"><div class="case-shell case-header"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="39" height="39"><span>Sadeq Rezai<small>The Atelier</small></span></a><nav class="case-nav" aria-label="Project navigation"><a href="/#work">Selected work</a><a href="#inside">Historical workflow</a><a href="#contribution">Contribution</a><a href="#limits">Limits</a></nav><button type="button" data-case-theme aria-label="Switch color theme">Night</button></div></header>
+  <header class="case-top"><div class="case-shell case-header"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="39" height="39"><span>Sadeq Rezai<small>The Atelier</small></span></a><nav class="case-nav" aria-label="Project navigation"><a href="/#work">Selected work</a><a href="#inside">Historical workflow</a><a href="#contribution">Contribution</a><a href="#limits">Limits</a></nav><a class="studio-assistant-launcher" data-studio-assistant href="/digital-twin-demo/?topic=qa" aria-label="AI assistant — ask Sadeq’s digital twin"><span class="studio-assistant-symbol"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 9v4m4-8v12m4-15v18m4-13v8m4-6v4"/></svg></span><span>AI assistant</span></a>
+      <button type="button" data-case-theme aria-label="Switch color theme">Night</button></div></header>
   <main id="main">
-    <section class="case-shell case-intro" aria-labelledby="project-title">
-      <p class="case-kicker"><span>◇ Archive / Previous company work</span><span>Selected workflow QA · Playwright · Python</span></p>
-      <div class="case-hero-grid"><div><h1 id="project-title">Peoples Clinic<br><em>QA Suite.</em></h1><p class="case-lead">During my earlier work at FRAIA, I worked on selected login, consultation and API checks, scheduled execution and the dashboard used to inspect their results.</p><div class="case-actions"><a class="case-button primary" href="https://github.com/Rammeshgar/PC-test-automation" target="_blank" rel="noopener noreferrer">Historical public source</a><a class="case-link" href="#inside">Inspect the recorded workflow</a><a class="case-link" href="/exchange-universe-monitor-case/">Current personal monitor</a></div></div><aside class="case-note"><p class="case-kicker">Historical material</p><p>This describes my previous work, not an active position, current client service or present monitoring responsibility.</p></aside></div>
-
+    <section aria-labelledby="project-title" class="study-intro" data-study="qa-suite">
+      <div class="study-lead">
+        <p class="study-kicker"><span>06</span> FRAIA · Archived</p>
+        <h1 id="project-title">Peoples Clinic<br> QA Suite</h1>
+        <p class="study-description">At FRAIA I worked on checks for login, consultations and API responses. I helped schedule the checks and display the results on a dashboard.</p>
+        <div class="study-actions"><a href="https://github.com/Rammeshgar/PC-test-automation" target="_blank" rel="noopener noreferrer">Archived code ↗</a><a href="#inside">Workflow ↓</a><a href="/exchange-universe-monitor-case/">Monitor ↗</a></div>
+      </div>
+      <figure class="study-shot">
+        <a class="study-image" href="/assets/monitoring.webp" aria-label="Enlarge Peoples Clinic QA Suite capture"><img src="/assets/monitoring.webp" srcset="/atelier/studies/qa-suite-480.webp 480w, /atelier/studies/qa-suite-720.webp 720w, /atelier/studies/qa-suite-880.webp 880w, /assets/monitoring.webp 1907w" sizes="(max-width: 860px) 88vw, (max-width: 1100px) 44vw, (min-width: 1750px) 850px, 47vw" alt="Historical Peoples Clinic monitoring dashboard showing suite states and execution history" width="1907" height="972" fetchpriority="high" decoding="async">
+          <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M10 6V14M6 10H14"/></svg></span>
+        </a>
+        <figcaption>Archived dashboard · Historical results only</figcaption>
+      </figure>
       <dl class="case-summary" aria-label="Project at a glance">
         <div><dt>My role</dt><dd>Workflow validation, scheduling and dashboard contribution</dd></div>
         <div><dt>Stack</dt><dd>Playwright · Python · GitHub Actions</dd></div>
-        <div><dt>Problem</dt><dd>A loading clinic page did not confirm selected login, consultation or API behaviour.</dd></div>
-        <div><dt>Outcome</dt><dd>Repeatable checks with retained results and failure evidence; archived after my FRAIA work.</dd></div>
+        <div><dt>Problem</dt><dd>A working homepage told us little about the steps inside a consultation.</dd></div>
+        <div><dt>Outcome</dt><dd>The team could inspect recorded failures. This work is now archived.</dd></div>
       </dl>
-      <figure class="case-plate"><div class="plate-meta"><span>HISTORICAL DASHBOARD CAPTURE</span><span>Earlier QA project</span></div><img class="case-media" src="/assets/monitoring.webp" alt="Historical Peoples Clinic monitoring dashboard showing suite states and execution history" width="1907" height="972" fetchpriority="high" decoding="async"><figcaption>Actual historical screenshot. Results in this image do not indicate present service availability.</figcaption></figure>
     </section>
 
     <section class="case-shell case-chapter" id="inside" aria-labelledby="inside-heading"><header class="case-section-head"><div><p class="case-kicker">01 / Earlier workflow</p><h2 id="inside-heading">Follow a check <em>to its evidence.</em></h2></div><p>The preserved interactive overview explains the earlier architecture and the path from a selected test to a result. It does not run checks on a clinic.</p></header>
       <div class="case-explainers" data-guide-protocol="portfolio">
-        <section class="case-panel" id="panel-map" aria-labelledby="map"><div class="case-toolhead"><h3 id="map" tabindex="-1">Historical system map</h3><a class="case-link" href="/qa-suite/system-map.html" target="_blank" rel="noopener">Full-size map</a></div><p>Choose a component to read its role and open a corresponding teaching example.</p><iframe id="system-map" src="/qa-suite/system-map.html?layout=compact" title="Historical clinic QA: selected checks, results, evidence and human review" loading="lazy" referrerpolicy="no-referrer"></iframe></section>
-        <section class="case-panel" id="panel-guide" aria-labelledby="guide"><div class="case-toolhead"><h3 id="guide" tabindex="-1">Animated evidence station</h3><a class="case-link" href="/qa-suite/guide.html?view=guide" target="_blank" rel="noopener">Full-size guide</a></div><p>Choose a passing, failing or repeated check. The illustration loops; its pause control holds the selected moment.</p><iframe id="animated-guide" data-src="/qa-suite/guide.html?view=guide&amp;layout=compact" title="Teaching illustration of historical QA checks and evidence" referrerpolicy="no-referrer"></iframe><noscript><p><a href="/qa-suite/guide.html?view=guide">Open the full guide</a></p></noscript></section>
+        <section class="case-panel" id="panel-map" aria-labelledby="map"><div class="case-toolhead"><h3 id="map" tabindex="-1">Historical system map</h3><a class="case-link" href="/qa-suite/system-map.html" target="_blank" rel="noopener">Full-size map</a></div><p>Choose a component to read its role and open a corresponding teaching example.</p><template data-figure><iframe id="system-map" data-src="/qa-suite/system-map.html?layout=compact" title="Historical clinic QA: selected checks, results, evidence and human review" loading="lazy" referrerpolicy="no-referrer"></iframe></template></section>
+        <section class="case-panel" id="panel-guide" aria-labelledby="guide"><div class="case-toolhead"><h3 id="guide" tabindex="-1">Animated evidence station</h3><a class="case-link" href="/qa-suite/guide.html?view=guide" target="_blank" rel="noopener">Full-size guide</a></div><p>Choose a passing, failing or repeated check. The illustration loops; its pause control holds the selected moment.</p><template data-figure><iframe id="animated-guide" data-src="/qa-suite/guide.html?view=guide&amp;layout=compact" title="Teaching illustration of historical QA checks and evidence" referrerpolicy="no-referrer"></iframe></template><noscript><p><a href="/qa-suite/guide.html?view=guide">Open the full guide</a></p></noscript></section>
       </div><p class="case-note">The map and animation are preserved educational materials based on the historical public source. They never retrieve private artifacts or run clinic checks.</p>
     </section>
 

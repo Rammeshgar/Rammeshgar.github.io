@@ -2,13 +2,19 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1120">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'sha256-6HMegWUW/77DFdK1W+GQLBYqImzrSde/Nlfst4HeYJo='; style-src-attr 'none'; font-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms; media-src 'self' blob: data:; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="preload" as="image" imagesrcset="/atelier/studies/seneschal-480.webp 480w, /atelier/studies/seneschal-720.webp 720w, /atelier/studies/seneschal-880.webp 880w, /assets/seneschal-beta31-workspace.webp 1600w" imagesizes="(max-width: 860px) 88vw, (max-width: 1100px) 44vw, (min-width: 1750px) 850px, 47vw" fetchpriority="high">
+<link rel="preload" href="/atelier/newsreader-atelier-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/portfolio-theme.js?v=local-clock-1" data-page-theme></script>
 <!-- studio-release-seo:start -->
 <title>Seneschal | AI Workflow Workspace | Sadeq Rezai</title>
 <meta name="description" content="A Windows/WSL workspace for OpenCode with agent dependencies, recoverable progress, scoped access, memory and a desktop companion.">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <link rel="canonical" href="https://rammeshgar.github.io/seneschal/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'sha256-6HMegWUW/77DFdK1W+GQLBYqImzrSde/Nlfst4HeYJo='; style-src-attr 'none'; font-src 'self'; img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms; media-src 'self' blob: data:; frame-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Sadeq Rezai — The Atelier">
 <meta property="og:locale" content="en_US">
@@ -41,7 +47,7 @@
       "isPartOf": {
         "@id": "https://rammeshgar.github.io/#website"
       },
-      "dateModified": "2026-12-06T21:33:00+01:00",
+      "dateModified": "2027-01-02T02:03:00+01:00",
       "mainEntity": {
         "@id": "https://rammeshgar.github.io/seneschal/#case-study"
       }
@@ -55,7 +61,7 @@
       "image": [
         "https://rammeshgar.github.io/assets/social/seneschal-atelier.png"
       ],
-      "dateModified": "2026-12-06T21:33:00+01:00",
+      "dateModified": "2027-01-02T02:03:00+01:00",
       "mainEntityOfPage": {
         "@id": "https://rammeshgar.github.io/seneschal/#webpage"
       },
@@ -89,8 +95,7 @@
 </script>
 <script defer src="/assets/portfolio-analytics.js?v=20261122"></script>
 <!-- studio-release-seo:end -->
-<meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="/favicon.svg" type="image/png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/studio-case.css">
   <script type="module" src="/studio-case.mjs?v=local-clock-1"></script>
   <script type="module" src="/studio-v3-seneschal.mjs"></script>
@@ -102,40 +107,41 @@
     @media(max-width:620px){#system-map{height:650px}#animated-guide{height:820px}}
   </style>
   <link rel="stylesheet" href="/studio-professional.css">
+  <link rel="stylesheet" href="/atelier/casework.css">
+  <script type="module" src="/atelier/casework.mjs"></script>
+  <script type="module" src="/atelier/guide.mjs?v=gallery-1"></script>
 </head>
-<body class="case-studio">
+<body class="case-studio" data-study-page="seneschal">
   <a class="skip" href="#project">Skip to the case study</a>
   <header class="case-top">
     <div class="case-shell case-header">
       <a class="brand" href="/" aria-label="Return to Sadeq Rezai's portfolio"><img src="/favicon.svg" alt="" width="40" height="40"><span><strong>Sadeq Rezai</strong><small>The Atelier</small></span></a>
       <nav class="case-nav" aria-label="Case study navigation"><a href="/#work">← Selected work</a><a href="#inside">Workflow</a><a href="#companion">Companion</a><a href="#evidence">Evidence</a></nav>
+      <a class="studio-assistant-launcher" data-studio-assistant href="/digital-twin-demo/?topic=seneschal" aria-label="AI assistant — ask Sadeq’s digital twin"><span class="studio-assistant-symbol"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 9v4m4-8v12m4-15v18m4-13v8m4-6v4"/></svg></span><span>AI assistant</span></a>
       <button type="button" data-case-theme aria-pressed="false" aria-label="Switch to night theme"><span aria-hidden="true">☾</span> Night</button>
     </div>
   </header>
   <main id="project">
-    <section class="case-intro case-shell" aria-labelledby="project-title">
-      <div class="case-kicker"><span>Case 03 / AI workspace</span><span>Beta 31 · Windows / WSL</span></div>
-      <div class="case-hero-grid">
-        <div><h1 id="project-title">Seneschal<span class="period">.</span><em>Keep dependent<br>work connected.</em></h1></div>
-        <div><p class="case-lead">I wanted one workspace where I could choose a model, plan a task, hand work to another agent and see what each agent could change. Seneschal brings those decisions into a local Windows/WSL interface for OpenCode. I designed the workflow, integrations and release checks.</p>
-          <div class="case-actions"><a class="case-button" href="#inside">Follow a task ↓</a><a class="case-link" href="https://github.com/Rammeshgar/seneschal/releases/tag/v0.2.1-beta.31">Beta 31 release ↗</a><a class="case-link" href="https://github.com/Rammeshgar/seneschal">Source ↗</a></div>
-        </div>
+    <section aria-labelledby="project-title" class="study-intro" data-study="seneschal">
+      <div class="study-lead">
+        <p class="study-kicker"><span>03</span> Agent workflows</p>
+        <h1 id="project-title">Seneschal</h1>
+        <p class="study-description">When two agents work in parallel, who can start next? I built a Windows workspace where each task shows its owner, dependencies and review status.</p>
+        <div class="study-actions"><a href="#inside">Follow a task ↓</a><a href="https://github.com/Rammeshgar/seneschal/releases/tag/v0.2.1-beta.31">Beta 31 release ↗</a><a href="https://github.com/Rammeshgar/seneschal">Source ↗</a></div>
       </div>
-
+      <figure class="study-shot">
+        <a class="study-image" href="/assets/seneschal-beta31-workspace.webp" aria-label="Enlarge Seneschal capture"><img src="/assets/seneschal-beta31-workspace.webp" srcset="/atelier/studies/seneschal-480.webp 480w, /atelier/studies/seneschal-720.webp 720w, /atelier/studies/seneschal-880.webp 880w, /assets/seneschal-beta31-workspace.webp 1600w" sizes="(max-width: 860px) 88vw, (max-width: 1100px) 44vw, (min-width: 1750px) 850px, 47vw" alt="Beta 31 Night Studio with a floating 3D companion, Creator, Personal Memory, Manage access and the chat composer" width="1600" height="1000" fetchpriority="high">
+          <span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M10 6V14M6 10H14"/></svg></span>
+        </a>
+        <figcaption>Beta 31 · 6 December 2026 · Offline capture with sample data</figcaption>
+      </figure>
       <dl class="case-summary" aria-label="Project at a glance">
         <div><dt>My role</dt><dd>Workflow design, integration and release verification</dd></div>
         <div><dt>Stack</dt><dd>Windows · WSL · Node.js · OpenCode</dd></div>
-        <div><dt>Problem</dt><dd>Coordinating several model sessions made dependencies, approvals and progress hard to track.</dd></div>
-        <div><dt>Outcome</dt><dd>A local-first workspace with task boards, recovery, memory and an optional desktop companion.</dd></div>
+        <div><dt>Problem</dt><dd>I kept losing track of handoffs and approvals across separate agent chats.</dd></div>
+        <div><dt>Outcome</dt><dd>A dependent task stays blocked until its prerequisites finish.</dd></div>
       </dl>
     </section>
-    <div class="case-shell">
-      <figure class="case-plate">
-        <div class="plate-meta"><span>Plate 03 / The workspace</span><span>Beta 31 · 6 December 2026</span></div>
-        <div class="case-media"><img src="/assets/seneschal-beta31-workspace.webp" alt="Beta 31 Night Studio with a floating 3D companion, Creator, Personal Memory, Manage access and the chat composer" width="1600" height="1000" fetchpriority="high"></div>
-        <figcaption>Beta 31 workspace, captured 6 December 2026. The published release includes this privacy-safe image, rendered offline with synthetic data.</figcaption>
-      </figure>
-    </div>
     <section class="case-chapter" id="inside" aria-labelledby="inside-heading">
       <div class="case-shell">
         <div class="case-section-head"><div><p class="eyebrow">01 / Agent coordination</p><h2 id="inside-heading">How a task continues.</h2></div><p>Two agents can finish different tasks before a reviewer receives both results. A prerequisite, an access decision or a correction can hold up the next task. Select the map or use the guide to see an example.</p></div>
@@ -143,12 +149,12 @@
           <section class="case-panel" id="panel-map" aria-labelledby="map">
             <div class="case-toolhead"><h3 id="map" tabindex="-1">01 / How tasks connect</h3><a class="case-link" href="/seneschal/system-map.html" target="_blank" rel="noopener">Full-size map ↗</a></div>
             <p class="panel-note">Choose a component to read what it does and open its example in the guide.</p>
-            <iframe id="system-map" src="/seneschal/system-map.html?layout=compact" title="Interactive Seneschal task and dependency system map" loading="lazy"></iframe>
+            <template data-figure><iframe id="system-map" data-src="/seneschal/system-map.html?layout=compact" title="Interactive Seneschal task and dependency system map" loading="lazy"></iframe></template>
           </section>
           <section class="case-panel" id="panel-guide" aria-labelledby="guide">
             <div class="case-toolhead"><h3 id="guide" tabindex="-1">02 / Watch a task continue</h3><a class="case-link" href="/seneschal/guide.html?view=guide" target="_blank" rel="noopener">Full-size guide ↗</a></div>
             <p class="panel-note">The carrier represents a task result; the barrier represents its access policy. Try a wait, an approval or a correction. Motion runs while the guide is in view and can be paused.</p>
-            <iframe id="animated-guide" data-src="/seneschal/guide.html?view=guide&amp;layout=compact" title="Animated Seneschal railway guide showing prerequisites, approval, handoffs and review" loading="lazy"></iframe>
+            <template data-figure><iframe id="animated-guide" data-src="/seneschal/guide.html?view=guide&amp;layout=compact" title="Animated Seneschal railway guide showing prerequisites, approval, handoffs and review" loading="lazy"></iframe></template>
             <noscript><p><a class="case-link" href="/seneschal/guide.html?view=guide">Open the complete guide ↗</a></p></noscript>
           </section>
         </div>
@@ -159,12 +165,12 @@
       <div class="case-shell">
         <div class="case-section-head"><div><p class="eyebrow">02 / Design decisions</p><h2 id="workflow-heading">Decide what can happen next.</h2></div><p>Working with several agents introduces dependencies, permissions and review. I made those points explicit in the task board rather than leaving them entirely in a conversation.</p></div>
         <div class="case-grid">
-          <article class="case-card"><p class="eyebrow">01 / Wait</p><h3>Selected prerequisites</h3><p>A downstream task can wait until all of its selected prerequisite tasks finish. The board can run independent workers in parallel and show what is blocking the next task.</p></article>
-          <article class="case-card"><p class="eyebrow">02 / Access</p><h3>Mode and policy</h3><p>Plan explores without changing files; Build uses the configured permissions, and Chat leaves active tools off. Tool availability and permission to use one are separate decisions.</p></article>
-          <article class="case-card"><p class="eyebrow">03 / Handoff</p><h3>Keep each task's context</h3><p>Each board card retains its OpenCode session. Completed prerequisites can pass labelled handoffs downstream so the next agent receives the relevant work.</p></article>
-          <article class="case-card"><p class="eyebrow">04 / Review</p><h3>Review before acceptance</h3><p>A configured supervisor can review completed work and request bounded corrections. Generated results still need someone to check them for correctness and safety.</p></article>
+          <article class="case-card" id="seneschal-dependencies"><p class="eyebrow">01 / Wait</p><h3>Selected prerequisites</h3><p>A downstream task can wait until all of its selected prerequisite tasks finish. The board can run independent workers in parallel and show what is blocking the next task.</p></article>
+          <article class="case-card" id="seneschal-permissions"><p class="eyebrow">02 / Access</p><h3>Mode and policy</h3><p>Plan explores without changing files; Build uses the configured permissions, and Chat leaves active tools off. Tool availability and permission to use one are separate decisions.</p></article>
+          <article class="case-card" id="seneschal-session"><p class="eyebrow">03 / Handoff</p><h3>Keep each task's context</h3><p>Each board card retains its OpenCode session. Completed prerequisites can pass labelled handoffs downstream so the next agent receives the relevant work.</p></article>
+          <article class="case-card" id="seneschal-review"><p class="eyebrow">04 / Review</p><h3>Review before acceptance</h3><p>A configured supervisor can review completed work and request bounded corrections. Generated results still need someone to check them for correctness and safety.</p></article>
         </div>
-        <div class="case-actions"><a class="case-link" href="https://github.com/Rammeshgar/seneschal/blob/97587605a63a8dc89b32a81245205b51a9538b2c/docs/USER-GUIDE.md">Task board and controls in the user guide ↗</a><a class="case-link" href="#inside">Return to the interactive explanation ↑</a></div>
+        <div class="case-actions"><a class="case-link" href="https://github.com/Rammeshgar/seneschal/blob/6ca632f740feb7e004a271af3ff9b278b037b8a0/docs/USER-GUIDE.md">Task board and controls in the user guide ↗</a><a class="case-link" href="#inside">Return to the interactive explanation ↑</a></div>
       </div>
     </section>
     <section class="case-chapter" id="companion" aria-labelledby="companion-heading">
@@ -216,7 +222,7 @@
         <div class="case-grid case-evidence">
           <article class="case-card"><p class="eyebrow">Current release / Beta 31</p><h3>489 Windows unit checks + 20 Linux backup checks</h3><p>The Beta 31 release notes record both passing suites, along with desktop, phone, narrow-screen and Persian/RTL interface fixtures. Screenshots were rendered offline with synthetic data.</p><a class="case-link" href="https://github.com/Rammeshgar/seneschal/releases/tag/v0.2.1-beta.31">Read the release record ↗</a></article>
           <article class="case-card" data-release-history="true"><p class="eyebrow">Historical validation / Beta 29</p><h3>264 isolated checks + 86 targeted tests</h3><p>The exact Beta 29 archive passed these checks, including desktop, mobile, RTL, keyboard, touch and reduced-motion fixtures. The isolated upgrade preserved settings and memory byte-for-byte. These are not current-release test totals.</p><a class="case-link" href="https://github.com/Rammeshgar/seneschal/releases/tag/v0.2.1-beta.29">Beta 29 release evidence ↗</a></article>
-          <article class="case-card" data-release-history="true"><p class="eyebrow">Historical validation / Beta 22</p><h3>Clean Windows startup</h3><p>A clean Windows 11 VM exposed a startup bug in Beta 21. Beta 22 passed installer and engine startup checks, with 200 packaged files matched and 278 non-backup regression tests. No live model inference was performed.</p><a class="case-link" href="https://github.com/Rammeshgar/seneschal/releases/tag/v0.2.1-beta.22">Beta 22 release record ↗</a></article>
+          <article class="case-card" id="windows-check" data-release-history="true"><p class="eyebrow">Historical validation / Beta 22</p><h3>Clean Windows startup</h3><p>A clean Windows 11 VM exposed a startup bug in Beta 21. Beta 22 passed installer and engine startup checks, with 200 packaged files matched and 278 non-backup regression tests. No live model inference was performed.</p><a class="case-link" href="https://github.com/Rammeshgar/seneschal/releases/tag/v0.2.1-beta.22">Beta 22 release record ↗</a></article>
         </div>
         <div class="case-card"><p class="eyebrow">Windows / WSL setup</p><h3>Start with the published beta.</h3><p>Beta 31 targets Windows 11, WSL, Node.js 20+ and an existing OpenCode installation with a connected provider. Node 22.16+ is recommended for the full feature set; optional Sequential Thinking uses an isolated Node 24 runtime. The ZIP includes a script-based installer and an optional native desktop companion. Re-run private-access verification after updating if you use phone access.</p><div class="case-actions"><a class="case-button" href="https://github.com/Rammeshgar/seneschal/releases/tag/v0.2.1-beta.31">Beta 31 release ↗</a><a class="case-link" href="https://github.com/Rammeshgar/seneschal/blob/v0.2.1-beta.31/README.md#requirements">Requirements ↗</a><a class="case-link" href="https://github.com/Rammeshgar/seneschal/releases">All beta releases ↗</a></div></div>
         <aside class="case-note"><strong>Limits:</strong> The model provider selected for a session receives the prompt context required for its request. A local workspace does not imply that cloud inference stays on your computer. Permission configuration and enforcement differ across actions, tools and providers. This portfolio preview does not run OpenCode, contact model services or read private sessions.</aside>

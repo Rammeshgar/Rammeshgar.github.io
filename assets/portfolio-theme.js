@@ -23,7 +23,7 @@
   if(!valid(theme))return;
   const changed=current!==theme;current=theme;root.dataset.theme=theme;root.style.colorScheme=theme;
   if(document.body)document.body.dataset.theme=theme;
-  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',theme==='dark'?'#171d1b':'#f3efe6');
+  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',theme==='dark'?'#0b1120':'#f1efea');
   refreshButtons();
   if(changed){document.dispatchEvent(new CustomEvent('portfolio-theme-change',{detail:{theme}}));document.querySelectorAll('iframe').forEach(tell);}
  }
@@ -59,7 +59,7 @@
   if(parent===window&&!compact){
    const project=location.pathname.split('/').filter(Boolean).at(-2),file=location.pathname.split('/').at(-1);
    const page=project==='exchange-universe'?(file==='monitor-workflow.html'?'/exchange-universe-monitor-case/':'/exchange-universe/'):({seneschal:'/seneschal/', 'digital-twin':'/digital-twin/', 'qa-suite':'/qa-suite/'})[project];
-   if(page&&!document.querySelector('a[href="'+page+'"]')){const rail=document.createElement('nav');rail.className='studio-figure-return';rail.setAttribute('aria-label','Case study navigation');const link=document.createElement('a');link.href=page;link.textContent='← Back to case study';const label=document.createElement('span');label.textContent='The Working Studio / interactive figure';rail.append(link,label);const host=document.querySelector('main');if(host)host.prepend(rail);else document.body.prepend(rail);}
+   if(page&&!document.querySelector('a[href="'+page+'"]')){const rail=document.createElement('nav');rail.className='studio-figure-return';rail.setAttribute('aria-label','Case study navigation');const link=document.createElement('a');link.href=page;link.textContent='← Back to case study';const label=document.createElement('span');label.textContent='The Atelier / interactive figure';rail.append(link,label);const host=document.querySelector('main');if(host)host.prepend(rail);else document.body.prepend(rail);}
   }
   refreshButtons();document.querySelectorAll('iframe').forEach(tell);
  }
